@@ -1,0 +1,788 @@
+---
+title: "Master_Thesis"
+author: "Elizabet Sanyal"
+date: "2024-06-06"
+output:
+  word_document: default
+  html_document: default
+bibliography: Bibliography.bib
+csl: "apa-6th-edition.csl"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# 2	Definitions, Theoretical Background, and Historical Context
+
+The integration of environmental, social and governance criteria into investments is driven by two factors: a rising demand from investors seeking to align their portfolios with their moral values, and regulatory pressures pushing for a more sustainable economy. This trend has given rise to various terms such as Socially Responsible Investing (SRI), Corporate Social Responsibility (CSR), Environmental, Social, and Governance (ESG), and Sustainable Development Goals (SDGs). This section aims provide the necessary definitions for understanding the topic and to provide insight into the historical context for the emergence of sustainable investing. It also explores possible ways geopolitical risk might affect climate finance and sustainable investments.
+
+## 2.1	Climate, Green and Sustainable Finance
+
+The field of climate finance emerged in the late 20th century as public concern over climate change mounted. Researchers raced to understand the causes of global warming and its devastating impacts, including resource depletion and environmental degradation. This effort led to a scientific consensus that human activities, particularly industrialisation, are the primary causes of climate change. This realisation intensified international cooperation to tackle this urgent crisis, with landmark summits such as the 1992 Rio Earth Summit, which established the United Nations Framework Convention on Climate Change (UNFCCC). The UNFCCC identified differentiated responsibilities of different na-tions, and the unequal capacity of nations to address the consequences under a ‘business as usual’ scenario ( @UnitedNationsFrameworkConventiononClimateChange.09.05.1992, p. 4). The principle of Common but Differentiated Responsibilities within the UNFCCC framework highlights that developed nations bear a greater historical responsibility due to their past emissions, while developing countries are more vulnerable to the impacts of climate change. 
+
+
+Furthermore, signed by 196 countries, the 2015 Paris Agreement signifies a much broader commit-ment to tackling climate change (@ParisAgreement.2015). This agreement set concrete targets for reducing greenhouse gas emissions and mobilising financial resources for climate mitigation and adaptation efforts. In particular, policymakers of the signatories pledged to shift energy consumption from fossil fuels to renewable sources. However, despite these pledges, and the near universal participation of this agreement, the “in the light of national circumstances” clause (@ParisAgreement.2015, p.1) allows countries leeway in adhering to their historical responsibilities, providing flexibility in implementing the agreement (@Rosencranz.2021, pp. 291–292).
+
+Another significant milestone in international efforts, to combat world issues in general, was the adoption of SDGs by world leaders at a United Nations Summit in September, 2015. The SDGs encompass a global agenda consisting of 17 goals aimed at addressing interconnected issues such as poverty, inequality, climate change, environmental degradation, and peace and justice (@UnitedNations.6.07.2017).
+
+As these agreements emphasise financing solutions to combat climate change, several terms have emerged to address this issue, such as climate finance, sustainable finance, and green finance. Although these terms lack a common definition and may overlap in meaning, nuanced distinctions exist depending on the specific context. The following discussion will outline these differences. 
+
+Beginning with the term ‘climate finance’, as defined by the Secretariat of the @UNFCCC.27.04.2024 2024), this refers to financing drawn from various sources to support mitigation and adaptation actions address-ing climate change. This definition applies to funding regardless of its source or destination. 
+
+Notably, the term ‘climate finance’ is often used for dedicated programmes by supranational organi-sations such as the World Bank and the United Nations Development Programme (@Plavec.2024). 
+
+However, according to estimates, private funding is expected to be a substantial portion of the financing for climate adaptation and mitigation actions, ranging from 50% to 70% (@OECD.2021, p. 30).
+
+Initiatives, such as the United Nations Principles for Responsible Investment, launched in 2006 and encouraged financial institutions to incorporate environmental, social and governance (ESG) factors into their decision-making to promote private funding (@PRI.01.12.2017). 
+
+
+These investments, therefore, are commonly referred to as sustainable investments and the term ‘sustainable finance’ is now widely used within the financial industry (@Migliorelli.2021, p. 2). 
+
+It is important to emphasise that the terms ‘sustainable finance’ and ‘climate finance’ are not entirely synonymous. This is because ‘sustainable finance’ addresses a broader set of concerns such as fair labour and sound corporate governance (@Cunha.2021, p. 3821). 
+
+Lastly, the term ‘green finance’ specifically refers to financial instruments and services designed to support environmentally sustainable activities and projects. It is also often seen in OECD publica-tions and is used by the European Union (@OECD.2020, p. 18; @Hogg.2016, 2016, p. 38). 
+
+
+The concept of green finance relates to the European Union’s European Green Deal, a comprehensive policy framework aimed at achieving a low-carbon economy (@COM2019640.11.12.2019 , p. 15). 
+
+@RegulationEU2020852.
+
+This policy was adopted in December, 2019 with the goal of making Europe carbon neutral by 2050 (European Commission, 2019). Unlike ‘cli-mate finance’, which primarily addresses adaptation to and mitigation of climate change, ‘green fi-nance’ encompasses a wider range of environmental issues. The key focuses are the transition to a low-carbon economy, the preservation of the environment, and the promotion of environmental re-sponsibility.
+
+The terms ‘climate finance’, ‘sustainable finance’ and ‘green finance’ are relevant and frequently used in academic literature. The definition of ‘climate finance’ often extends beyond what was previ-ously outlined to cover a broader scope, including the impact of climate change on financial stability and its financial policy implications (@Giglio.2021; @Hong.2020). 
+
+In turn, the term ‘sus-tainable finance’ aligns with the definitions often used by the supranational organisations with a fo-cus on sustainable business practices (@Cunha.2021).
+
+Nonetheless, the terms ‘sustainable fi-nance’ and ‘green finance’ are often used interchangeably (@Berrou.2019; @Naffa.2020, p. 2). 
+
+
+Over the years, the academic literature in the field of sustainable finance has examined the roles of financial intermediation and regulators in facilitating a low-carbon transition (@Zetzsche.2022). 
+
+Additionally, scholars have investigated the potential impacts of including sustain-ability factors in financial markets and asset pricing. They are dedicated to understanding investor sustainability preferences and identifying robust ESG metrics. Apart from this, they are also evaluat-ing the financial performance of sustainable investments and the implications of climate-related risks for the economy and financial markets (@Edmans.2022, p. 1313). 
+
+Further elaborations of major findings will be provided in the subsequent literature review section.
+
+
+# 2.2	Beyond Profit: Corporate Social Responsibility, ESG Investing and Regulatory Frameworks
+
+To begin with, it is crucial to acknowledge that the integration of environmental and social considera-tions into investment decisions has a longer history than the widespread recognition of climate change. Though this approach dates back to early Biblical times, the modern notion of ‘socially re-sponsible investing’ (SRI), which aims to align financial investments with personal moral values, gained prominence in the 1970s and 1980s (@Schueth.2003, p. 189). 
+
+Early SRI was driven by various social movements, such as the anti-Vietnam and Cold war protests, equal rights for women and la-bour rights movements and the anti-nuclear power movement, which followed the Chernobyl nuclear plant catastrophe (@Schueth.2003, p. 190). 
+
+Later, SRI evolved to represent investments in companies that are dedicated to maintaining sound corporate governance, fostering good labour conditions, and promoting broader environmental sustainability.
+
+
+The rise of SRI coincided with the debate on whether companies ought to exercise social responsibil-ity, giving rise to the concept of Corporate Social Responsibility (CSR). This concept emphasises a company’s accountability for its social and environmental impact, moving beyond the doctrine of shareholder primacy – only seeking profit maximisation (@Carroll.1991, p. 39). 
+
+This shift in focus has led companies to accept broader responsibilities, beyond shareholder wealth, considering their impact on the people, planet, and profit, which also became known as the triple bottom line (@Elkington.1999, p. 402).
+
+
+There are two prominent theories that offer grounds for the CSR of public companies. The first is the Legitimacy Theory, which posits that businesses should demonstrate their compliance with societal expectations by engaging in CSR activities. This would help them to gain legitimacy and protect their reputation (@Suchman.1995, p. 573).
+
+Therefore, this theory regards CSR activities as vital to a com-pany’s long-term viability. The second theory is the Stakeholder Theory, which, in turn, emphasises the company’s obligation to consider the interests of all stakeholders who are directly or indirectly affected by the company’s operations (@Freeman.1984, pp. 24–31). 
+
+
+This theory underlines the im-portance of not only complying with societal expectations and legal regulations, but also of actively engaging with stakeholders to understand their needs and concerns and adapt their businesses accord-ingly. 
+The effect of CSR practices on financial performance has been the focal point of the debate. As Mil-ton @Friedman.13.09.1970  argued in his famous article published in The New York Times, “the business of business is business” (p. 17). 
+
+In essence, he argued that individuals engage in business primarily to generate profit, suggesting whatever needs to be done, no matter what, it is ‘just business’. He further argued that CSR initiatives run counter to the goal of maximising profits. Friedman suggested, then, that resources used for CSR activities could surely be utilized instead to increase shareholder returns through higher dividends, or to benefit other stakeholders by lowering prices for consumers or in-creasing wages for employees. Other arguments have stressed significant differences in the strategies that companies follow with the profit maximization approach. In order to maximise one’s profits, some companies focus on short-term gains, while others adopt a long-term perspective, taking into account the broader implications of all the dimensions of the triple bottom line. Such companies con-duct themselves in a more socially responsible way and thus reap additional non-tangible benefits, such as enhanced brand reputation, increased employee satisfaction and gaining the public trust. These, in turn, however, materialise into more monetary gains, namely lower capital costs and supe-rior financial performance (@Edmans.2023, p. 7).
+
+Moreover, numerous studies have shown that com-panies with strong CSR practices provide competitive financial returns (@Feng.2017; @Famiyeh.2017; @Chen.2022; @Orlitzky.2003). 
+
+
+A significant shift in public opinion occurred in 2004 with the release of the United Nations Envi-ronment Programme Finance Initiative (UNEP FI) report, Who Cares Wins. The UNEP FI was creat-ed with goals to provide guidelines on financial analysis of ESG issues, engagement with institutions and on ESG management as a risk mitigation option for emerging market investments (@UnitedNationsGlobalCompact.2017). One year later, the UNEP FI Freshfields report “gave first evidence of ESG issues and dis-cussed at length the concern of fiduciary duty in the use of ESG information in investment decisions” (@Eccles.2020, p. 577; @Sandberg.2011, p. 143). 
+
+Since various terms like SRI, sustainable in-vesting, and green investing are already commonly used, these reports decided to use the acronym ‘ESG’, in order to encompass a broader focus (this thesis will follow suit for the same reason). These two reports served as a foundation for the UN-backed Principles for Responsible Investment (PRI) launched in 2006. Since then, the intangible value associated with positive ESG characteristics has gained recognition within the financial industry. 
+
+Signatories to the PRI now exceed over 5,000 institutions , managing a staggering $121 trillion in assets (as of March 1, 2024) (@PRI.01.03.2024). They commit to integrating ESG factors into investment decisions, acting as active ESG stewards, and collaborating to build a sustainable financial system.
+
+Building upon this shift in perspective, the aftermath of the financial crisis in 2008 further revealed the need for regulatory enhancements to ensure the stability and transparency of financial markets (@Rivera.2017). 
+
+This crisis underscored the dangers lurking beneath the surface of seemingly sound financial practices. It exposed the potential systemic risks stemming from poor corporate gov-ernance and ethically questionable practices within the social and environmental dimensions of busi-ness operations. One example of poor corporate governance that significantly contributed to this fi-nancial crisis is lax lending practices in the subprime mortgage market (@Thomsen.2013, pp. 235–236).
+
+Executives’ short-term profit motives and inadequate risk assessments ultimately led to wide-spread defaults. This environment also fostered a culture where executives prioritized immediate gains over long-term stability. This misalignment of incentives was further exacerbated by situations where CEOs received large severance packages (‘golden parachutes’), even as their companies were on the brink of collapse (@Bebchuk.2010, p. 271). 
+
+
+Moreover, focusing on short-term profits tends to lead to environmental issues. Environmental disas-ters like the Exxon Valdez oil spill (1989) and the BP Deepwater Horizon spill (2010) highlight the consequences of prioritizing short-term profits over environmental responsibility. Inadequate safety standards, cost-cutting measures, and a lack of supervision within these two companies can be direct-ly linked to poor corporate governance. These failures not only caused immense ecological damage, but also resulted in these companies suffering enormous financial losses (Exxon: $4 billion+, BP: $144 billion est.) (@Hall.2014, p. 30; @GyoLee.2018, p. 69).
+
+
+To protect shareholders, regulators sought to incorporate ESG factors into their oversight frameworks, since these were recognized as potential drivers of financial risk (@MacNeil.2022, 2022, p. 16). 
+
+From the company perspective, the question of whether there should be mandatory disclosure of ESG-related issues arises, and, if so, what information ought to be reported. This is especially im-portant with regard to the financial implications of ESG factors and to externalities, namely the unin-tended costs or benefits of a company’s activities that affect society or the environment. Moreover, an increasing number of countries worldwide are rapidly making efforts to improve their ESG regula-tory frameworks (@Singhania.2023).  
+
+Many organizations have developed standards for voluntari-ly-made ESG reports, such as The Climate Disclosure Standards Board, the Task Force on Climate-Related Financial Disclosure, the Global Reporting Initiative, the International Integrated Reporting Council, and the Sustainability Accounting Standards Board (@Goswami.2023). 
+
+While these reporting standards promote transparency, the lack of specific, legally binding regulatory guidelines makes it difficult to guarantee the accuracy of the reported information (@Goswami.2023, p. 38). Research shows that predominantly developed countries have introduced more robust and thorough regulations for disclosing ESG-related information @Singhania.2023, p. 516). 
+
+More recently, on March 6, 2024, the Securities and Exchange Commission (SEC) of the USA ad-dressed ESG concerns by creating new rules that mandate public companies to disclose a compre-hensive set of climate-related information within their annual reports (Form 10-K filings) (@SecuritiesandExchangeCommission.06.03.2024).
+
+These mandates, effective May 28, 2024, would require companies to disclose a number of details as follows: climate risks that could significantly impact their business, finances, or operations, as well as any efforts taken to mitigate or adapt to these risks; board oversight and the management’s role in addressing climate issues; specific processes used to manage climate risks; any climate targets or goals including their financial implications; material greenhouse gas emissions (for large and ac-celerated filers); financial impacts of severe weather events; costs related to carbon offsets and re-newable energy credits; how climate risks and related actions affect their financial estimates. This new regulation by the SEC enhances the transparency and reliability of climate-related disclosures, assisting investors and stakeholders in understanding a company’s exposure to climate risks and its approach to managing them.
+
+
+The European Union has also taken concrete steps towards mandatory disclosure (@Singhania.2024 , p. 92). In order to enhance transparency and consistency in the disclosure of non-financial in-formation, the EU’s Non-Financial Reporting Directive (2014/95/EU) and the EU Directive on Cor-porate Sustainability Reporting (CSRD) (2022/2464) mandate all large companies to disclose non-financial information regarding their ESG efforts. The CSRD has also introduced unified reporting standards across all EU countries and requires third-party audits of sustainability reports. 
+
+Having recognized the materiality of ESG criteria for financial performance and the need for investor protection, policymakers have begun to reconsider the legitimacy of institutional investors incorporat-ing ESG criteria into their investment decisions (@Richardson.2009 , p. 559). This shift is particularly crucial as retail investors increasingly seek sustainable investment options but often face challenges in incorporating ESG criteria into their decision-making processes, due to time and expertise con-straints. Consequently, they rely heavily on professional asset managers (@Avramov.2022, p. 651; @Bazrafshan.2023 , p. 1). One notable regulatory development in the context of reevaluating insti-tutional investors’ fiduciary duty is the guidance provided by the U.S. Department of Labor in 2015. In particular, this guidance clarifies that fiduciaries can consider ESG factors if they are deemed to have a potential impact on a company’s economic value and overall risk profile. 
+
+
+
+The European Union has taken a leading role in regulating sustainable finances throughout the in-vestment chain. Along with the aforementioned CSRD, regarding mandatory disclosures, two other major regulations address financial institutions : the Commission Delegated Regulation @CDREU20221214.09.03.2022 and the Sustainable Finance Disclosure Regulation (SFDR) (@RegulationEU20192088.22.06.2019 ). These apply to all firms subject to the Markets in Financial Instruments Directive (@), including financial firms and advisors. The CDR has a number of requirements for financial institutions, as follows : to integrate sustainability risks and factors into their investment decision-making processes; to assess their clients’ sustainability preferences, tolerance for ESG risks and their interest in sustainable investment options; to disclose how sustainability considerations are integrated into their products and services. The SFDR is primarily concerned with reducing green-washing and promoting transparency. This regulation requires financial institutions to integrate ESG factors into their investment decisions, disclose sustainability considerations to investors, and classify financial products based on their sustainability objectives. Notably, the SFDR includes Article 8 and 9. The former pertains to ‘Light Green’ products that promote environmental or social characteristics but do not have a specific sustainable investment objective, while the latter applies to ‘Dark Green’ products with a specific sustainable investment objective, such as reducing carbon emissions or pro-moting renewable energy. 
+Building on the foundation laid in SFDR, the most recent development is the EU Taxonomy Regula-tion *(@RegulationEU20192088.22.06.2019 ), which establishes a classification system to identify whether an economic activity is considered ‘environmentally sustainable’ based on six environmental objectives: climate change mitigation and adaptation, sustainable use and protection of water and marine resources, transition to a circular economy, pollution prevention and control, protection and restoration of biodiversity and ecosystems. By providing a common language and framework for assessing environmental sustainability, the EU Taxonomy aims to reduce greenwashing and ensure that financial products are genuinely aligned with environmentally friendly goals. ( @Alessi.2019 )
+
+# 2.3	Sustainable Investing and the Emergence of ESG Exchange-Traded-Funds
+
+Driven by investors’ increasing interest in addressing ESG issues, along with the recent develop-ments of climate-related regulations, financial markets have seen a surge in the creation of diverse ESG-oriented financial products ( @GlobalSustainableInvestmentAlliance.2021 ). This surge caters to the growing demand for invest-ments that align with socially responsible values, support supranational efforts to address climate change, achieve SDGs and mitigate ESG-related risks. ESG considerations are now being integrated across multiple asset classes, encompassing various financial instruments such as green bonds, green mortgage-backed securities, sustainability-linked loans and ESG equity mutual funds. 
+
+Since this thesis focuses on equity funds, this section presents the evolution of equity products. Ac-cording to the Global Sustainable Investment Alliance ( @GlobalSustainableInvestmentAlliance.2021) there are seven investment approaches that can be split into three generations. The first generation of ESG strategies are best-in-class to ensure the moral integrity of the investment portfolio. They incorporate the ethical values of inves-tors, employ negative/exclusionary screening, and systematically exclude companies or sectors deemed harmful based on moral criteria. These criteria usually include fossil fuels, thermal coal min-ing, child labour, adult entertainment, alcohol, tobacco, gambling, conventional and/or controversial weapons, nuclear energy, genetically modified organisms, and animal testing ( @MSCI.2023, p. 3; @GlobalSustainableInvestmentAlliance.2021 , p. 7).
+
+
+The second generation of strategies saw the emergence of positive/best-in-class screening, norm-based screening and ESG score integration approaches. Positive/best-in-class screening focuses on identifying companies that demonstrate superior performance in ESG factors, compared to their peers. Norm-based screening excludes firms that harm the minimum standards of business practices or norms which were issued by international organisations, like the OECD, UN, and UNICEF. Final-ly, the ESG integration approach entails systematic and explicit considerations of ESG risks and op-portunities, which is achieved by utilising the ESG scores supplied by ESG rating providers (@GlobalSustainableInvestmentAlliance.2021 , p. 7). 
+
+The third generation of approaches were formed from recognition of previous strategies’ limitations, and thus aimed to explain exactly how the strategies fulfil their purposes. These approaches address the increasing demands from consumers to understand the real-world impact behind their investments (@Kolbel.2020 , p. 554).
+
+Included in these approaches are thematic and impact investing strate-gies, and corporate engagement and shareholder strategies. Thematic investing focuses on specific areas like clean energy or sustainable infrastructure, while impact investing seeks measurable social and environmental benefits alongside financial returns. Lastly, corporate engagement strategies en-courage companies to improve their ESG practices through active dialogue and collaboration@GlobalSustainableInvestmentAlliance.2021 , p. 7). 
+According to@GlobalSustainableInvestmentAlliance.2021 , p. 11), the global sustainable investment industry has shown significant growth trends from 2018 to 2020, with assets under management reaching 35.3 trillion USD. ESG integration has seen a substantial increase of 143% from 2016 to 2020, making it the most popular sustainable investment strategy, followed by sustainability-themed investing and corporate engage-ment.
+
+The ESG market has seen substantial growth, particularly in Exchange-Traded Funds (ETFs) that emphasise ESG criteria. These ESG ETFs operate similarly to traditional stock ETFs, but they are composed of an index – a predefined basket of securities – that includes companies with strong ESG performance (@Liebi.2020, p. 168).
+
+They offer diversified exposure to either the broad market or spe-cific sectors, aligning with sustainable investment values at a lower cost. Shares of these funds are continuously traded on stock exchanges, in a similar way to individual company stocks. These shares can be created and redeemed by the ETF provider (e.g., BlackRock, ProShares, Vanguard) at any time when a market maker or a large financial institution deposits a basket of underlying securities. Following this, the ETF shares can then be sold (@Liebi.2020, pp. 168–169). ESG ETFs have become particularly popular since they offer several advantages, most notably low costs and high liquidity, making them attractive to a wide range of investors. According to data from BlackRock, the ESG ETF industry made up 41% of the total ETF fund inflows, compared to only 14% in 2019 (@Blackrock.2021). 
+
+
+There are two main types of ESG ETFs: those that apply a general ESG criteria integration approach, and those that are thematic. ESG integration ETFs are based on a conventional market index, such as the S&P 500 or MSCI World. These ETFs, however, modify these indices by systematically applying ESG criteria, such as by excluding companies with poor ESG ratings or those involved in controver-sial industries ( @Rompotis.2022, p. 115).
+
+These indices are created by independent firms like the Morgan Stanley Capital International (MSCI), FTSE Russell, or the S&P Dow Jones Indices. All these providers adopt the ESG integration approach and do so by composing a list of companies that meet ESG score requirements and defining the weights of said companies’ shares (@Clements.2022, p. 465). 
+
+This differs from thematic ESG ETFs as these select companies based on their alignment with pre-defined sustainability themes. 
+Table 1 showcases the differences between the conventional market index and the ESG indices in terms of industry allocation. These indices include the MSCI World index for the conventional mar-ket portfolio, and the MSCI ESG Screened and MSCI ESG Leaders indices for the ESG integration portfolios. In essence, the MSCI ESG Screened portfolio excludes companies from specific contro-versial industries (e.g., tobacco, weapons, etc.), offering a simple way for investors to align with ethical values (@OECD.2020b).
+
+Conversely, MSCI ESG Leaders indices actively select companies with strong ESG performance relative to their sector’s peers, providing exposure to ESG Leaders indices across various industries. Although the number of constituents is fewer, they are less exposed to the energy industry and slightly more tilted towards other sectors. Regardless, however, the overall composition remains very similar. 
+
+Themed ESG ETFs include indices and funds that target sectors like clean energy, digital economies, future mobility, water management, semiconductor technology, the circular economy, disruptive technology, social justice, environmental sustainability, healthcare technology, and green building (@Naffa.2020, p. 2; @UNCTAD.2021, 2021, p. 211).
+
+
+# 2.4	ESG Ratings and Rating Providers
+
+As outlined in previous sections, most ESG investment strategies are rooted in the selection criteria, which determine whether the company is eligible for integration. This boils down to the question of how to measure companies’ ESG performance in reference to the data. Investors primarily rely on ESG ratings from independent agencies to incorporate ESG criteria into their investment decisions (@Berg.2022 , p. 1316).
+
+ESG rating agencies, similar to credit rating agencies, offer accessible and practical assessments of the sustainability performance in one single valuation. The adoption of a single valuation has simplified the analysis process and facilitated the creation of a wider range of sustainability products. Concerns persist regarding the evaluation of ESG performance, however, due to their multifaceted and subjective nature (@Lu.2024b, p. 187).
+
+The distinct motivations, methods, and assessments of ESG rating agencies are deeply rooted in their unique philosophies and purposes for ESG data. According to @Eccles.2020, two seminal ESG rating agencies, Kinder, Lydenberg, and Domini Research & Analytics Inc. (KLD) and Innovest Stra-tegic Value Advisors Inc. (Innovest), played pivotal roles in the development of ESG evaluation frameworks before their acquisition by MSCI. KLD, for example, was more values-driven, focusing on systemic change towards a more just and sustainable world. In contrast, Innovest emphasised the financial relevance of corporate environmental information, showcasing a value-driven approach (@Eccles.2020, pp. 579–580). 
+
+This approach highlights the effect ESG risks have on the fundamentals of a company.
+Additionally, the data used by KLD and Innovest come from different sources, including a mix of for-profit and non-profit organisations. Each of these contribute unique methodologies and specializa-tions, such as climate focus or human rights, to their ESG assessments. This diversity in approach presents challenges, notably in the heterogeneity of metrics and measurements employed by various rating agencies. Studies on the differences between the ratings highlight two sources of disagreement: theorization and commensurability, referring to a lack of consensus on what constitutes ESG, and which metrics should be used (@Chatterji.2016, p. 1560). 
+
+
+Unlike the standardized approach used in credit ratings, the field of ESG lacks universally accepted metrics and standardized data collection procedures. 
+Currently used metrics are industry specific, and the rating structure provides different weights to the indicators depending on the industry. Studies have discovered significant variations in the ratings assigned to the same company by different agencies (@Berg.2022, p. 1316; @Avramov.2022, p. 651).
+
+
+Further research has shown that the correlation between different ratings ranges from 0.30 to 0.66 (@Billio.2021, p. 1433), which is significantly lower than the correlation observed in credit ratings, around 0.99 (@Berg.2022, p.1320). 
+
+
+As shown in Table 2, different ratings providers use different sources of information and different metrics. They also have different proprietary definitions of which factors are significant in a compa-ny’s operations. These definitions essentially define which ESG characteristics are important enough to be considered and incorporated into the rating process. 
+Research suggests that measurement inconsistencies explain over half the rating discrepancies, with the remaining variations attributable to differing scopes and minimal weighting differences (@Berg.2022, pp. 1318–1319). 
+
+Interestingly, a recent study (@Christensen.2022, p. 148) found that rating disagreements might actually increase if companies disclosed more information about their ESG practices. 
+
+
+The inconsistency surrounding ESG ratings can lead to confusion and uncertainty (@Avramov.2022, p. 643), making it difficult for investors to really grasp what makes one company more sustain-able over another. Additionally, the trustworthiness of ESG ratings has become a significant concern, since these scores often rely on data provided by the companies themselves (@Lu.2024b, pp. 186–189). Recent studies have also uncovered other measurement issues including bias towards larger compa-nies (@Drempetic.2020). The size bias in sustainability reporting may stem from the fact that larger companies have the advantage of having more effective resources for reporting and a more developed understanding of how to implement sustainable management tools (@Drempetic.2020, p. 354). 
+
+
+# 2.5	Geopolitical Risk and Financial Markets  
+
+This section explores the historical and theoretical backgrounds of the relationship between ESG investment performance and geopolitical risks. Furthermore, it surveys the directions in which geopo-litical tensions can impact financial markets and sustainable investments. 
+‘Geopolitics’ can be broadly defined as “a deterministic causal relationship between geography and international relations focused on the permanent rivalry, territorial expansion and military strategies of imperial powers” (@Overland.2019 , p. 36). However, for the purpose of this study, the scope of this definition is narrowed to consider geopolitical risks as they are perceived by financial market participants. This distinction is crucial as it allows us to categorise periods of low and high geopolitical uncertainty more accurately, focusing only on the realisation or escalation of adverse geopolitical events. Regarding ‘geopolitical risk’, the definition provided by @Caldara.2022  is used : “the threat, realization, and escalation of adverse events associated with wars, terrorism, and any tensions among states and political actors that affect the peaceful course of international relations” (p. 1197). 
+
+Recent examples of escalating geopolitical conflicts include the ongoing Russia-Ukraine war, the Israeli-Hamas war in Palestine, the Syrian Civil War, as well as the South China Sea territorial dis-putes, and the escalating tensions between the United States and China. The driving force of these conflicts is often intertwined with scarcity of resources (e.g. water, oil, minerals), historical power dynamics shaped by colonisation and differences in political ideologies. @Yergin.op.1991
+
+To understand the grounds for these conflicts, the World-Systems Theory of Wallerstein (1976) @Wallerstein.1976 offers a valuable theoretical framework. Wallerstein posited a global capitalist system with a hierarchical structure divided into three categories of states: core, semi-periphery, and periphery ( @Wallerstein.2011, pp. 235–331). 
+
+The core states refer to nations that are most developed and powerful, both in their economies and militaries, and benefit from the system by controlling resources and setting the terms of trade (e.g., U.S. and Western Europe). The periphery states are less developed countries that provide raw materials and labour for the core countries; the periphery nations often experience une-qual exchange and limited development. Lastly, the semi-periphery states embody an intermediate status; these regions exploit the periphery nations and are exploited by the core nations. Through this lens, conflicts can be seen as struggles for advantage within the world-system. Core nations might seek to maintain their dominance and access to resources, periphery nations would fight for greater autonomy and development, and the semi-periphery nations would strive to take control of the core nations (@Wallerstein.1976, p. 464). 
+
+
+Traditionally, core nations have dominated manufacturing and industrial production, leveraging their advanced technological capacities and infrastructural advantages to produce and export goods on a massive scale. Periphery nations, in contrast, are primarily engaged in the extraction and export of raw materials, heavily reliant on the core nations for capital investments and technological resources. By the end of the 20th century, however, the once rigid structures of Wallerstein’s world-system began to exhibit signs of diffusion, with periphery nations increasingly assuming roles as producers (@Wallerstein.2000, p. 11).
+
+For example, China has demonstrated rapid growth, effectively transition-ing from a periphery role to a more core one within the global economic hierarchy (@Macheda.2022, p. 60; @Liu.2018, pp. 335–340). This shift is exemplified by the U.S.-China trade war, as this began as a strategic confrontation over economic policies, intellectual property rights, and trade imbalances. These disputes signify broader geopolitical shifts and the need for a significant revaluation of global power structures.
+
+
+
+In order for periphery nations to advance within this system, they have needed to monopolise critical resources, such as oil (e.g., OPEC+) (@Wallerstein.2000, p. 11; @Brew.2019). 
+
+
+
+This has facilitated them in gaining greater economic autonomy and influence within the global market. For example, the Syri-an Civil War can be partially understood in terms of world powers competing for energy resources (@Maher.2021 ; @Siddi.2023 , p. 286).
+
+
+Political science scholars suggest that the conflict has been significantly influenced by the contest between Russia and the United States over natural gas pipelines destined for European markets. This involves the U.S.-backed Qatar-Turkey pipeline, intended to reduce European dependency on Russian energy, and Russia’s support for alter-native routes, to secure energy dominance @Maher.2021, pp. 945–946; @Krickovic.2018, p. 383).
+
+
+Further research shows that geopolitical risks have profound effects on the world’s macroeconomic cycles and financial markets (Bloom, 2009, p. 672). The macroeconomic impact is illustrated by the shifts of foreign direct investment, as highlighted by the International Monetary Fund (IMF) (IMF, 2023). Geopolitical tensions tend to fragment foreign direct investment (FDI) flows, thereby imped-ing globalisation and fostering a trend towards regionalisation in financial flows. In response to rising geopolitical tensions, policymakers are crafting strategies to fortify supply chain resilience (Siddi & Prandid, 2023, p. 291). One such example is the discussions held by the U.S. treasury on relocating critical sectors, such as semiconductors, to trusted economies. 
+
+This kind of transition also occurred following the COVID-19 pandemic, with all the major economies recovering their FDI levels, with the exception of China @InternationalMonetaryFund.2023, p. 90; @Lu.2024, p. 384).
+
+
+@Lai.2023 (2023, pp. 2–4) discuss the direct and indirect effects geopolitical risk has on financial mar-kets. Starting with direct effects, an increase in geopolitical risk can dampen financial activity, affect-ing cross-border capital flows and thereby causing fluctuations in exchange rates. This in turn can lead to volatile commodity prices, including crude oil, and thus influence the prices of assets like stocks and real estate. As for the indirect consequences, the uncertainty sparked by escalating geopo-litical risk can lessen consumer and investor enthusiasm. For instance, major geopolitical conflicts occurred between 1973 and 1990, namely the fourth Middle East war, the Iran-Iraq war, and Iraq’s invasion of Kuwait, alongside the oil crises of 1973, 1979 and 1990. Global economic growth suf-fered significantly over this period, and so this very effectively showcases the profound impact geo-political conflicts can have on the global economy (@Hanson.1988, 1988). 
+
+
+The influence geopolitical risk has on financial markets, especially through indirect channels like oil prices, establishes it as a systematic risk factor (@Agoraki.2022, p. 253, @Zaremba.2022; @Chesney.2011). 
+
+
+This influence has also been shown to affect specific industries in different ways as well (@Caldara.2022, p. 1220; @Balcilar.2018, p. 306).
+
+
+Specifically, some industries were found to be more exposed to aggregate geopolitical risks, such as the defence, petro-leum, and precious metals industries, and so these experienced a larger decline in investments. Con-versely, other industries, like shipping and transportation, can have positive exposure, potentially benefiting in certain geopolitical contexts (Caldara & Iacoviello, 2022, p. 1222). 
+
+
+Turning to the effects of rising geopolitical risk on stock prices, these can be split into effects on companies’ fundamentals and effects on investor behaviour (Zaremba et al., 2022; @Arfaoui.2022).
+
+Regarding the impact on companies’ fundamentals, an increase in oil prices due to geopoliti-cal tensions can lead to higher production costs for companies in industries that rely heavily on ener-gy inputs (@Kilian.2008 ). 
+
+
+On the other hand, the impact on investor behaviour suggests that investors tend to overreact to geopolitical events. For instance, Zaremba et al. (2022, p. 3) argue that when geopolitical risk rises, investors panic sell. This effect has been shown to be temporary, however, as prices rebound soon after and eventually stabilize, though further gains linked to the initial geopoliti-cal risk are unlikely.
+
+Moreover, in relation to climate finance, the historical power dynamics and resource inequalities outlined above played a significant role in shaping the Principle of Common but Differentiated Re-sponsibilities in the context of climate change (@Cullet.2021, pp. 209–210). 
+
+The dominance of core nations in the global economy, fuelled by their advanced technological capacities and infrastructural advantages, has led to an uneven distribution of emissions and environmental degradation (@Jorgenson.2004 , p. 103).
+
+Developed nations, having benefited from centuries of industrialisation and re-source extraction, bear a greater historical responsibility for climate change. In turn, the reluctance of periphery states to transition away from fossil fuels and reduce emissions is deeply tied to their desire to follow in the footsteps of other industrialised nations by reaching the same level of economic de-velopment (@Sovacool.2013, p. 86). 
+
+
+Such nations’ reluctance is further underpinned by the fact that they have contributed less to greenhouse gas emissions and are disproportionately vulnerable to the impacts of climate change. 
+
+In the context of sustainable investing, similar to how the broad market is affected, the sensitivity of green investments to geopolitical risk is dependent on the extent to which the underlying company’s earnings are exposed. This hence depends on the sector allocation of the particular ESG strategy em-ployed. Negative and positive screening methods typically exclude sectors inherently tied to geopolit-ical risk (@MSCI.2023 p.3 ; GSIA, 2021, p. 7). Such sectors are directly exposed to revenue fluctua-tions driven by geopolitical events, such as the defence and oil industries (Caldara & Iacoviello, 2022, p. 1219).
+
+In contrast, the ESG rating integration approach selects assets according to ESG rat-ings only, without considering specific sectors, and so its sensitivity to geopolitical risk is largely unknown. Furthermore, careful analysis of this methodology reveals that ESG scores themselves offer only limited explicit assessment of geopolitical risks (@MSCI.2024b , p. 9; @Billio.2021). Overall, variations in sensitivity between such strategies are primarily influenced by country or sector exposure.
+
+Thematic ESG ETFs are specially designed to identify sectors essential for transitioning to a low-carbon economy, such as those encompassing renewable energies and critical materials. Notably, the demand for renewable energy becomes particularly sensitive at times of geopolitical conflict (@Zhao.2023, p. 2; @Nerlinger.2022, p. 6). 
+
+This suggests that assets within these sectors may also elicit a similar reaction (@Dutta.2022). This tendency can be observed in the context of recent events such as the US-China trade tensions, where semiconductor investments have been impacted, and the Russian invasion of Ukraine, which has been catalysing the European Union’s pursuit of energy independence (@OECD.2021, p. 12; @Sohag.2022, p. 10).
+
+
+Another channel through which geopolitical risk affects sustainable investing is shifts in investor sentiment. Investor sentiment refers to the excessive optimism or pessimism of market participants towards a particular security or the financial market in general (@Brown.2004, p. 4). 
+
+One es-sential concept in behavioural finance suggests that psychological factors can lead investors to make decisions that do not always align with rational expectations, thereby driving market inefficiencies and irrational behaviours. Behavioural finance models demonstrate that investor sentiment can push stock prices up or down beyond their fundamental value (@Long.1990, p. 703). 
+
+Geopolitical tensions, such as wars, often heighten market fears, which can lead to significant shifts in investor sentiment, potentially driving stock prices away from their fundamental values.
+Historically, wars have played a significant role in shaping investor attitudes towards socially respon-sible investing. Since their conception, SRI strategies have discouraged investments in stocks that generate revenues from weapons. Recent events, however, such as the Russian invasion of Ukraine, have reversed this trend. This conflict in particular has led to a shift in investor attitudes regarding national security, making investments in corporations operating in the defence, oil, and gas sectors more socially acceptable in the eyes of many investors as well as governments. @Seongjun.2023 ( p. 252) points out that ESG investing may have focused too much on climate risks, neglecting other critical factors like geopolitical instability. 
+
+In recent years, European policymakers have shifted their attitudes in support of defence and conventional energy. This change is illustrated by the EU Platform on Sustainable Finance’s decision to not label the defence industry as socially harmful (@Rohl.2023 ). Further corroboration of this trend can be seen through the Biden administration’s decision to lift sanctions on Venezuelan oil imports in order to replace the banned Russian oil. Concurrently, in the U.S., conservative and far-right parties have initiated legislation against ESG practices, arguing that such measures undermine traditional industries like oil and distort free market principles (@Crews.2023 , p. 7). 
+
+In conclusion, the pursuit of resources and global power can cause interstate conflicts and disturb financial markets. The geopolitical ambitions of nations can induce volatility in oil prices and broader market fluctuations. Moreover, governments face the challenge of reconciling national interests and international relations with environmental objectives, while also being in accordance with interna-tional agreements such as the UNFCCC or the Paris Agreement. The policy actions already taken to meet these competing demands have likely influenced investor sentiment, either stabilising or desta-bilising the performance of ESG investments.
+
+
+#3	Literature Review
+
+This section delves into the literature concerning sustainable investments and how they interact with geopolitical risk. In the analysis of ESG investments, two distinct strands of literature emerge: (i) the investor ESG preferences and (ii) the financial performance of ESG investments. This section begins with an overview of the primary evidence within these strands and then introduces the research problem that connects ESG performance with geopolitical risk.
+
+
+## 3.1	Sustainability Preferences 
+
+The first strand of literature on ESG investments revolves around whether investors derive non-pecuniary utility, or satisfaction beyond financial gains, from ESG investments and what their per-formance expectations are. @Pedersen.2021  propose a theoretical model that identifies three investor types based on their extent of engagement with ESG scores: ESG-unaware, ESG-aware, and ESG-motivated. ESG-unaware investors strictly adhere to the classical portfolio optimisation ap-proach, in accordance with the Modern Portfolio Theory of @Markowitz.1952. 
+
+They prioritise max-imising expected mean returns and minimising risk, completely overlooking ESG considerations. ESG-aware investors also seek the highest possible returns for minimum risk, but they actively utilise ESG scores to stay informed about risks and expected returns. Conversely, ESG-motivated investors demonstrate a strong preference for high ESG scores and are willing to sacrifice returns for the sake of ESG considerations. Additionally, @Pastor.2021 (2021) equilibrium model
+
+sheds light on market dy-namics within sustainable investing by identifying ESG investors as a homogenous group that fa-vours investing in green assets, even when this results in lower returns.
+
+
+These theoretical predictions about sustainability preferences are partly supported in empirical stud-ies. Analysis of the empirical evidence presented in Table 3 indicates that all quantitative, experi-mental, and survey-based research approaches can reveal investor preferences towards ESG issues. These studies also show that investor return expectations on ESG investments can vary depending on their motivations, which are found to be more nuanced compared to the theoretical models. Lastly, the research suggests that the strength of these preferences may vary over time. 
+
+To ascertain the extent of investors’ preference for holding assets with strong ESG profiles, research-ers have analysed the movements of ESG-rated funds immediately following release of ESG ratings. A study by @Hartzmark.2019  specifically investigated fund flows after MorningStar incorporated sustainability ratings, and brought forward compelling empirical evidence for investor preference for sustainable investments. The shifts in investor behaviour were found to be substantial. Funds that rated highly sustainable received net inflows exceeding 24 billion, while those that rated poorly in sustainability experienced net outflows surpassing 12 billion. 
+
+Similarly, @Ceccarelli.2024  showed that ‘low carbon’ ESG funds experience significant flow increases after carbon met-rics release. These findings conclusively demonstrate that investors exhibit a preference for assets with strong ESG profiles. 
+Table 3 Summary of Recent Studies on ESG Preferences
+Author	Methodol-ogy	Data	Geography	Main findings
+
+@DHondt.2022 regression analysis	survey and trading data from 9,286 retail inves-tors	U.S.	Retail ESG preferences are time-varying and not fully resilient to stressful periods
+
+@Dottling.2024 regression analysis	open-end equity mutual funds	U.S.	Decline in demand for SRI funds during COVID-19
+
+@Ceccarelli.2024 	regression analysis	Active mutual funds	U.S. and Europe	mutual funds labelled as ‘low carbon’ experi-enced a significant increase in investor demand after carbon risk metrics release
+
+@Bonnefon.2022	experi-mental	share prices	 - 	Individuals incorporate charity externality in bids, showing a symmetric and almost linear relationship.
+
+@Fiordelisi.2023 regression analysis	index returns, trading vol-umes	global ESG ETFs	Financial considerations reduce investors’ propensity to integrate climate shocks into investment decision in global ESG ETFs during economic downturn
+
+
+@Giglio.2023	survey	U.S. Vanguard investors	U.S.	Traditional investment motives remain signifi-cant even among investors valuing non-pecuniary reasons for ESG investments
+
+Hartzmark and Sussman (2019)	event study 	fund flows in response to fund rating Morningstar	U.S. mutu-al funds	A large portion of the market views sustaina-bility positively as a company attribute.
+
+@Bauer.2021 survey	-	Nether-lands	Two-thirds of Dutch participants are willing to expand fund engagement with companies based on selected SDGs, even if it hurts financial performance.
+
+@Krueger.2020 survey	-	-	The most common motives provided by the investors are to protect their reputations, mor-al/legal considerations, and the belief that cli-mate risks affect portfolio risk and returns.
+
+@Li.2024	regression analysis	Retail Trading and ESG News	U.S.	U.S. retail investors consider ESG factors in investment decision-making without harming wealth, primarily for pecuniary reasons.
+
+@MatallinSaez.2022 	regression analysis	fund flows	SR U.S. open-ended funds	SR U.S. open-ended fund investors tend to redeem shares in best-performing funds and hold poorly performing ones, suggesting a disposition effect.
+
+@Paetzold.2022	regression analysis, survey	portfolio hold-ings, a survey, and interview
+data.	-	Investors expect higher financial returns for securities aligned with SDGs compared to those without alignment.
+
+@RIEDL.2017 	regression analysis, survey	individual investor hold-ings, survey	-	Investors’ decisions on SRI equity funds are influenced more by reputation concerns than financial outperformance expectations.
+
+@Lagerkvist.2020	survey	-	Sweden	Sustainability criteria outweigh conventional criteria in importance.
+
+
+
+These shifts in investor behaviour can be attributed to various motivations which are explored in the empirical literature. The first type of motivation is in line with the theoretical predictions outlined before by @Pastor.2021 (2021) and @Pedersen.2021 , where investors derive non-pecuniary utility by aligning their portfolios with their moral values. More specifically, investors are willing to accept lower re-turns for the purpose of making positive social and environmental impacts. 
+
+@Bonnefon.2022 demonstrated this willingness through an experiment which isolated the impact of a company’s social contributions (charity donations) on investment decisions. Their findings showed that individuals consider social impact when making investment choices, suggesting a preference for companies that promote positive social impact. This evidence is also reinforced by the results of the fund selection experiment by @Lagerkvist.2020. This experiment clearly demonstrated that Swedish private inves-tors favour funds’ sustainability strategies over financial characteristics.
+
+
+Further research on sustainability preferences is provided by two field survey-based studies by @Bauer.2021 . 
+
+Dutch pension fund members were required to vote on a new sustainable investment policy that would directly affect their contributions and benefits. 61% of the participants voted for an increase of sustainability criteria in their investments. These results, as well as this methodological design, indicate that investors’ support for sustainability can be primarily attributed to their social preferences, rather than their financial beliefs or because of any misunderstandings regarding invest-ment strategies (@Bauer.2021, p. 3979). It is important to note, however, that significant bias is present in these studies as the participants were not offered the option to exclude sustainability crite-ria from their investments altogether.
+
+The second type of motivation described in the literature is of purely financial nature. Investors may believe ESG assets represent better financial opportunities and hold them for this reason. For in-stance, @Bauer.2021 (2021, p. 3994) discovered that enthusiasm for sustainable investments increased alongside positive anticipated returns. This finding aligns with the evidence from @Paetzold.2022 who studied impact-oriented high-net-worth individuals and found that they expected high financial returns from impact investments. 
+
+Similarly, @Giglio.2023 surveyed Vanguard’s U.S.-based retail and retirement clients to understand their investing beliefs and linked the results to their portfolio holdings. While 25% of respondents cited ethical reasons for sustainable investing, 7% were motivated by the potential for better financial performance. The study also found a strong association between financial expectations and the share of ESG assets in a portfolio, with investors expecting higher returns from ESG investments that held a larger share of ESG funds (@Giglio.2023, p. 2). This prioritisation of financial considerations is further supported by Matallín‐Sáez’s (2020) evidence for disposition effects. This showed that ESG investors are more likely to redeem shares in the best-performing funds and hold funds that perform poorly. 
+
+@RIEDL.2017  offer a different perspective, however. They argue that investors do not necessarily choose SRI funds expecting superior financial performance. Instead, those who are pes-simistic about SRI performance might avoid such funds altogether. Their argument suggests that so-cial signalling might be more relevant for investors with weak social preferences, who may only choose SRI funds to benefit their reputation.  
+
+In addition to social and financial investment strategies, @Giglio.2023 identify risk mitiga-tion as a significant driver for ESG investing. 22% of their respondents stated that their investments were primarily driven to hedge climate risks; this motivation ranked third place in their study (@Giglio.2023, p.3). 
+
+These findings align with Li et al. (2024) who argue that ESG investors value ESG information most as it does not harm financial performance. Similarly, the results from Krueger et al.’s (2020)  survey show that institutional investors believe climate risks to be financially material, especially those related to potential regulatory changes. To address these risks, institutional investors prefer engagement and risk management over divestment. 
+
+Overall, academics have found diverse motivations behind ESG investing. Investors can be driven by both financial and non-financial considerations. Some prioritise aligning their portfolios with their moral values, and are thus willing to accept lower returns for social good. Others believe ESG assets offer better financial opportunities (e.g., higher returns, lower risk). An increasingly common motiva-tion is risk mitigation, especially concerning climate change, where the focus has shifted towards proactive engagement with portfolio companies on ESG issues rather than divestment. However, because this approach emphasises engagement instead of exclusion or positive screening, the end result may be portfolios with comparatively lower ESG performance. Lastly, social signalling may also factor into investors’ decisions.
+
+In conclusion, empirical evidence suggests that, in practice, investors tend to strategically weight ESG factors to achieve their financial and ESG goals. Moreover, studies suggest that these prefer-ences can change during different market conditions (D’Hondt et al., 2022; Döttling & Kim, 2024) and in response to climate news (@Ardia.2023, @Pastor.2022; Fiordelisi et al., 2023).
+
+
+
+
+##3.2	Performance of ESG Investment
+
+Since the late 1990s, the central focus for researchers has been whether companies can enjoy greater financial success by following ESG principles. For instance, @Edmans.2011 built a portfolio of com-panies selected from the magazine, The 100 Best Companies to Work for in America, and this signif-icantly outperformed the market over a 25-year period. 
+
+This finding aligns with the broader body of research on ESG factors and financial performance. A meta-analysis of the relationship between ESG and financial performance by @Friede.2015 showed that 90% of studies from 1995 to 2015 found a positive correlation between ESG and financial performance. However, this correlation does not hold for all ESG portfolios (@Friede.2015, p. 226).
+
+One often cited explanation for negative performance is that the investors involved are being socially responsible, forgoing certain assets for ethical reasons, and thus limiting their diversification opportunities (@Adler.2008, p. 52). 
+
+ESG performance has remained one of the most researched areas in the field of sustainable finance. The following passage provides an overview of current research on the relationship between ESG factors and financial performance. Table 4 offers a structured comparison, highlighting the methodol-ogy, time period, market focus, and key findings of each study. 
+
+Current research on the financial implications of ESG practices focuses on two key areas: i) how traditional asset pricing models account for ESG factors, and ii) how ESG portfolios perform com-pared to conventional ones across different market conditions. 
+To lay the groundwork for the upcoming discussion of ESG integration within asset pricing models, a foundational overview of established theories will be presented. The Capital Asset Pricing Model (CAPM) and the Arbitrage Pricing Theory (APT) establish the foundation for understanding the rela-tionship between risk and expected returns in financial markets (@Sharpe.1964 ; @Lintner.1965 ; @Ross.1976 ). 
+
+
+These models postulate that expected asset returns are driven by systematic risks inherent to the overall economic environment, rather than risks specific to individual companies. Investors there-fore require a higher rate of return to compensate for the increased risk of being exposed to the sys-tematic risk factor. This excess return is known as a premium. The APT extends the concept of risk by suggesting that multiple systematic risk factors, rather than a single market factor as proposed by the CAPM, can determine asset returns. Asset characteristics, such as industry exposure, book-to-market ratio, or size, can indicate the asset’s sensitivity to systematic risk factors (@Fama.1993, p. 3). 
+
+This in turn, then, can reflect the asset’s performance in fluctuating economic conditions.
+In efficient markets, the no-arbitrage condition ensures that assets facing the same systematic risks are priced equally. When prices fail to reflect this risk, arbitrageurs step in. They capitalise on mis-pricing by buying undervalued assets and selling overvalued ones. This process helps to bring prices closer to their equilibrium values, where assets with comparable risk profiles are priced equally.
+
+It is worth noting that the APT relies on the concept of a stochastic discount factor of a consumption-based model (@Lucas.1978), also known as a risk-neutral pricing kernel. This is essentially a theoreti-cal factor representing how much investors are willing to trade off current consumption for future consumption, based on their preferences for risk and time. 
+
+It is an important but unseen variable that determines the prices of all assets in the economy, in a way that ensures there are no opportunities for arbitrage. Therefore, in the context of the APT, risk factors can be seen as covariates with the sto-chastic discount factor.
+The number of relevant systematic risk factors needed to fully explain the behaviour of asset returns remains an ongoing debate (@FENG.2020, p. 1327; @BRYZGALOVA.2023 p. 487). 
+
+
+Ever since the discourse surrounding ESG criteria emerged, scholars have been exploring whether ESG constitutes a systematic risk factor and, consequently, whether this ‘green’ factor should command a premium or warrant a discount. The proposition that investments based on ESG principles tend to yield lower returns has been supported by several studies, including those that utilise a variety of metrics to cate-gorise stocks into ESG portfolios.
+
+
+@Hong.2009, p. 35) used a norm screening approach to investigate the hypothesis that companies associated with negative social norms (e.g. tobacco, alcohol), referred to as ‘sin stocks’, might deliver higher returns. They suggested that these stocks might be undervalued because large institutional investors were avoiding them. This in turn amplified litigation risks, and conse-quently provided higher returns for investors willing to include them in their portfolios.
+The arguments align with @MERTON.1987 p. 490) theory that in a market with incomplete infor-mation, less appraised securities will be potentially undervalued, possibly leading to higher returns for those who invest in them. This perspective suggests, then, that socially responsible stocks might deliver lower expected returns compared to their neglected sin stocks counterparts.
+
+Later studies specifically focused on the ESG factor and constructed long-short portfolios by sorting both on ESG ratings and emissions measures. Interestingly, these studies arrived at the same conclu-sions. For example, @Pastor.2022 employed the MSCI ESG ratings, and @Bolton.2021 focused on CO2 emissions. Both research groups concluded that companies with better ESG credentials or lower emissions profiles should exhibit lower expected returns. Furthermore, Pás-tor et al. (2022) provide at least two explanations for negative ESG factor premiums.
+
+The first explanation is that investors may have a strong preference for holding green assets. They are willing to accept lower returns as a trade-off for aligning their investments with their environmental beliefs. Another explanation revolves around investors hedging against potential future climate-related 
+
+
+Table 4 Summary of Recent Studies on ESG Performance
+Author Year	Methodology	Period	Market	Findings
+@Ardia.2023	regression analy-sis	2010–2018	S&P 500 compa-nies	Green firms’ stock prices rise with climate change concerns, while brown firms' prices fall.
+
+
+@Avramov.2022 portfolio sorts; regression analy-sis	2019–2022	NYSE/AMEX/Nasdaq common stocks	ESG uncertainty leads to a higher premium.
+
+@Balcilar.2018	GARCH	2004–2015	Global Funds	ESG criteria applied in the selection of firms to be included in SR indices do not necessarily shield these indices from common equity market shocks.
+
+@Bansal.2022	regression analy-sis	1993–2013	S&P 500, Russell 3000	Highly rated SRI stocks outperform lowly rated ones in good economic times.
+
+
+@Bollen.2007	regression analy-sis	1961–2002	US SRI Mutual Funds	SRI investors show greater loyalty and sensitivity to positive returns, with less volatility in cash flows and a lesser reaction to negative returns
+
+@Bolton.2021	regression analy-sis	2005–2017	U.S. Stocks	Stocks with higher total carbon diox-ide emissions earn higher returns
+
+@Chiappini.2021	event study (COVID-19 an-nouncements)	2020	European and U.S. Sustainabil-ity Indices	European and U.S. lockdowns nega-tively impact sustainable indexes, but no significant difference found be-tween sustainable and conventional indexes during COVID-19.
+
+@Cunha.2020	portfolio perfor-mance measure comparison	2013–2018	Dow Jones Sus-tainability Indices	Sustainable investment performance varies globally, offering opportunities for superior risk-adjusted returns in certain regions.
+
+@Dumitrescu.2023	regression analy-sis	2010–2020	U.S. ESG ETFs	Higher competition among SRI ETFs correlates with higher returns.
+
+@Faccini.2023	portfolio sorts	2000–2018	U.S. stocks	Government intervention risks, rather than physical climate risks, are priced into the U.S. stock market.
+
+@Ho.2022	portfolio sorts, regression analy-sis	2008–2018	actively managed funds	Mutual funds that hedge against cli-mate news outperform on a risk-adjusted basis by overweighting cli-mate-hedging stocks.
+
+Hong & Kacperczy, 2009	regression analy-sis	1980–2006	NYSE/AMEX/Nasdaq common stocks	Sin stocks outperform due to lower institutional ownership.
+
+@Oliyide.2023	quantile-on-quantile regres-sion	2019–2020	ESG ETFs	Green finance is negatively affected by crude oil but maintains neutrality with gold and other commodities.
+
+Author Year	Methodology	Period	Market	Findings
+
+Ceccarelli et al., 2024	difference-in-differences re-gressions	2017–2018	European and U.S. ESG Funds	‘Low carbon’ funds attract increased flows, especially during crises, re-flecting investor focus on sustainabil-ity.
+
+@Kraussl.2024		2018–2021	U.S. open-ended funds	Highly rated sustainable funds demonstrate better performance, lower volatility, expenses, turnover, and management fees.
+
+@Nofsinger.2014 	regression analy-sis	2000–2011	US SRI mutual funds and ETFs	Socially responsible attributes of companies reduce risk during market crises.
+
+@Omura.2021 	regression analy-sis	2020–2021	ESG indices	SRI indices outperform conventional ones pre and during COVID-19 crisis.
+
+@Pastor.2020	regression analy-sis	2017–2020	U.S. ESG mutual funds	Investors remain focused on sustaina-bility during this major crisis sug-gests they view sustainability as a necessity rather than a luxury good.
+
+@Pastor.2022	regression analy-sis	2012–2020	U.S. stocks	US green stocks outperform brown as climate concerns grow.
+
+@Pavlova.2022	regression analy-sis	2019–2020	ESG ETFs	Lower rated ESG ETFs outperform higher-rated ones before the crash but perform similarly during COVID market crash.
+
+@Kanuri.2020	regression analy-sis	2005–2019	U.S. ESG ETFs	Equal- and value-weighted ESG port-folios outperformed in some periods and underperformed in others. Equal-weighted ESG portfolio had the high-est losses during the crisis
+
+@Pisani.2021	event study, GARCH	2015–2020	European ESG ETFs	High ESG-rated funds show resilience against financial contagion during COVID-19.
+
+@Pisera.2024	DCC, VCC, CCC, regression analy-sis	2017–2020	Chinese ESG indices	ESG indexes demonstrate risk hedg-ing properties during COVID-19, outperforming cryptocurrency but not serving as a safe haven.
+
+@Rubbaniy.2022	wavelet coher-ence	2020–2021	Global and EM ESG indices	Positive co-movement of the global COVID-19 fear index with ESG stock indices
+
+@Santi.2023	regression analy-sis	2010–2019	U.S. stocks	Climate sentiment influences emis-sion minus clean portfolio returns.
+
+@Schroder.2007	regression analy-sis	1990–2003	European ESG Indices	SRI stock indices show similar risk-adjusted returns to conventional benchmarks but often have higher risk levels.
+
+
+risks such as taxes on carbon emissions or subsidies for sustainable practices. The rationale is that by investing in cleaner companies now and forgoing returns as insurance, investors can mitigate the impact of potential future regulatory shifts in their portfolios (@Faccini.2023; @Krueger.2020 ). Additionally, investors may seek to reduce their exposure to the adverse effects of climate change by investing in companies whose operations are less likely to be negatively impacted by global environmental changes.
+
+During global catastrophic events, like the COVID-19 pandemic, certain sectors showed how particu-lar business models could gain from systemic shocks (@Baszczyk.2022 , p. 2). IT companies, for ex-ample, quickly adapted to the shift to remote work, and some even benefitted from this change. Therefore, investors might view clean companies as more resilient to climate-related disruptions and thus a safer bet in the face of anticipated climate change impacts.
+
+Yet, despite this manifold argumentation, evidence found in the paper by Pástor et al. (2022) is not supportive. The authors reported ‘equity greenium’, or, in other words, one positive realised ESG premium, in the US market between 2012 and 2020. Pástor et al. (2022) attribute this finding to the unexpected increased demand for ESG assets that occurred around this time, due to heightened con-cerns about global warming and climate change. This suggests that the more investors worry about climate change, the more they will prioritise companies with strong ESG characteristics. This effect could potentially shift their expectations of future company cash flows, resulting in green assets gain-ing value. Therefore, observed ESG premiums contradict the theoretical predictions of lower ex-pected returns in equilibrium. 
+
+Several other studies have supported the concept of demand driven ESG premiums by analysing these premiums in relation to investors’ interest in climate-related issues (Ardia et al., 2023, Faccini et al., 2023, Ho, 2022, Santi, 2023).
+
+Since investor climate sentiment is not directly observable, scholars have developed various methods to gauge it. These measures, then, can identify when inves-tors’ preferences shift towards ESG. They use automated-search and natural language processing techniques. For instance, Ardia et al. (2023) employed news articles to measure climate concerns, and found that asset prices of green firms tend to rise during unexpected increases in climate change concerns. Similarly, Santi (2023) found that carbon-intensive stocks significantly underperform as compared to clean stocks. This was discovered by proxying investor attention to climate-related is-sues through social media activity, and by analysing climate related posts on StockTwits, a special-ised social network for traders.
+
+Furthermore, Faccini et al. (2023) investigated how investors reacted to climate risks by analysing news texts from 2000 to 2018. They created daily measures for two types of climate risk: physical risks (e.g. extreme weather events) and transition risks (news related to policy changes). Contrary to previous findings, their study found that investors only responded to risks linked to U.S. climate poli-cy discussions, particularly between 2012 and 2018.
+
+This suggests investors were less influenced by immediate events like natural disasters or international climate summits, and more by potential policy shifts. 
+
+Adding to this body of evidence, Ho (2022) expanded the investigation into investor behaviour in the face of climate change news using a portfolio sorting methodology. The Wall Street Journal climate change news index, developed by @Engle.2020 , was employed, as well as Google Trends data, to measure Internet search volume intensity on the topic of ‘climate change’. 
+
+Through this method, Ho (2022) discovered that mutual funds with high (positive) climate news beta (more sensitive to climate news) significantly outperform those with low (negative) climate news beta (less sensitive to climate news), to the tune of 0.24% per month on a risk-adjusted basis. Ho’s (2022) research sug-gests that funds with high climate news beta tend to favour stocks that act as climate change hedges, reinforcing the notion that ESG premiums are driven by investor attention to climate-related issues. These findings are also in line with results from a survey conducted by Krueger et al. (2020), which found that institutional investors consider climate risk highly relevant. 
+
+Investigations into how different market conditions impact the performance of and demand for ESG assets are ongoing (@Nofsinger.2014; @Pavlova.2022, 2022; Kanuri, 2020; @Bansal.2022 ; @Rubbaniy.2022 ; @Pisera.2024). The evidence in this regard is mixed. 
+
+
+Several studies suggest that ESG assets perform well during market downturns (Nofsinger & Varma, 2014; Rubbaniy et al., 2022; Pisani & Russo, 2021; Piserà & Chiappini, 2021). For instance, Nofsinger and Varma (2014) observed positive returns for the U.S. ESG SRI mutual funds during crisis periods between 2000 and 2011, suggesting a ‘safe haven’ effect. As defined by the literature, the term ‘safe haven’ refers to investments that retain or increase in value during times of market turbulence, thus offering stability and protection against losses. Several fund flow analysis studies further support this notion. Pástor and Vorsatz (2020), for example, noted that investors remained focused on sustainability during the COVID-19 pandemic.
+
+Additionally, Bollen (2007) found that investors are less sensitive to negative past performance of ESG funds compared to that of conven-tional funds, suggesting a greater loyalty to ESG investments based on their ethical or sustainable criteria. Moreover, recent volatility analyses by several other scholars corroborated the safe haven properties of ESG assets, showcasing their potential as risk hedges (@Pisani.2021). In partic-ular, Piserà and Chiappini (2024) provided empirical support for the superior risk-hedging capabilities of ESG indices, in comparison to cryptocurrencies. 
+
+However, other perspectives challenge the idea of consistent ESG outperformance in terms of both returns and volatility. Pavlova & Boyrie (2022) and @Kanuri.2020 present evidence with conflicting results, particularly in relation to the COVID-19 market crash. Kanuri (2020) found that while global ESG ETFs outperformed in some periods (2005-2007 bull market), they underperformed in others (2007-2009 bear market and 2009–2019 bull market). Additionally, the event-study conducted by Chiappini et al. (2021) shows that the COVID lockdown-announcements in Europe and the US in-flicted adverse effects on sustainable indices. 
+
+
+Further research explores the nuances of ESG performance. According to Bansal et al. (2022), the excess return of ESG investments (ESG alpha) fluctuates over time, being positive only during ‘good states’ of the economy. These ‘good states’ are defined with reference to GDP growth estimates de-rived from the Survey of Professional Forecasters. In addition, Bansal et al. (2022) found high corre-lations between ESG assets and both luxury consumption and luxury retail sales. This result is also supported by @DHondt.2022 and @Dottling.2024 , who investigated the demand for SRI funds and found declines in demand during periods of market stress.
+@Cunha.2020, highlight the importance of regional context in sustainable investments. Their findings suggest that such investments perform differently depending on location, offering opportuni-ties for superior risk-adjusted returns in specific areas. Moreover, @Balcilar.2017 discovered unidirectional volatility transmissions from traditional to greener stocks, as their findings indicated that ESG criteria are not fully shielded from common market dynamics. Both they and @Cunha.2020,  found that the inclusion of ESG assets contributes to portfolio diversification. 
+
+Beyond the demand-side explanation for ESG outperformance, other researchers argue that supply-side effects could play a significant role. For instance, Avramov et al. (2022) postulate that incon-sistent ESG ratings (measured by the standard deviation of rankings from rater pairs) could lead to an increase in ESG premiums. This is because the resulting uncertainty of companies’ true ESG profiles would reduce the number of assets perceived to have superior ESG-ratings. Consequently, the scarci-ty of such assets would drive up the premiums investors would be willing to pay. Alternatively, Du-metriscu et al. (2023, p. 4) argue that outperformance is caused not from the demand-side of the economy, but from the increasing supply-side, as market concentration forces fund managers to im-prove their asset selection. Lastly, scholars are also putting a lot of effort into developing dynamic asset pricing models, such as @Avramov.2024 dynamic conditional asset pricing model, to explain variations in the performance of the ESG factor. 
+
+In conclusion, the relationship between ESG performance and investor demand is multifaceted. Stud-ies often differ in the types of assets they include (e.g., stocks, ETFs, mutual funds), the ESG scores they use, and the time periods over which they conduct their analyses. Some may focus on short-term effects during specific events like the COVID-19 market crash, while others examine longer-term trends. The performance of ESG portfolios can be influenced by changes in investor sentiment re-garding sustainability and due to different market conditions, including periods of market turbulence or economic downturns. While some evidence suggests potential benefits of investing in ESG assets, others highlight the inconsistency of their performance, including their volatility under certain market conditions.  
+
+
+#4	Research Problem
+
+This study focuses on a dual-aspect research issue. Firstly, it addresses the challenges prevailing methodologies have for capturing the performance of different ESG investment styles. Secondly, it investigates the performance of ESG investments under different market conditions. The importance of focusing on these areas will be explored further in the paragraphs below. 
+
+Following on from my previous discussion on the integration of ESG criteria into asset pricing mod-els, empirical studies have yielded inconsistent findings regarding the ESG factor premiums. These disparities can be partly explained by the many different ways researchers have defined ESG. This issue is particularly problematic when it comes to research that examines the relationship between ESG characteristics and asset prices through the formation of a tradable factor, often termed as green-minus-brown or clean-minus-dirty. This factor involves the formation a long-short portfolio, holding long positions in highly rated ESG assets and short positions in the lowest-rated ESG assets. By adopting this method, researchers aim to isolate the performance impact directly attributable to better ESG criteria. While this approach has significantly contributed to understanding how ESG character-istics are reflected in asset prices, it nonetheless has limitations. The ESG criteria aim to capture the broad spectrum of sustainability preferences and a key challenge of the green-minus-brown factor lies in how these criteria are measured.
+
+One critical challenge with many ESG ratings is subjectivity of the assessment. External rating agen-cies provide ESG scores, essentially reflecting their interpretations of a company’s sustainability performance. Moreover, empirical and theoretical research has highlighted diverse motivations be-hind ESG investments (@Pedersen.2021; @Giglio.2023  ; @Krueger.2020). A notable body of work suggests that ESG investments can yield a demand-driven positively realized ESG premium, which can be attributed to evolving investor preferences (Pástor et al., 2022; Ardia, 2020; Faccini et al., 2023). 
+
+Nevertheless, the capability of ESG ratings to fully capture the nuanced requirements for aligning investments with the wide array of investor motivations remains limited (@Nguyen.2023 p. 2). For instance, an investor driven by ethical considerations may prioritize different company ESG measures over those focused on increased company value, specifically those which target opportuni-ties born from ESG risks. ESG scores, therefore, primarily represent the opinion of the rating agency (Edmans, 2023, p. 9).  @Edmans.2023
+
+
+As a consequence, current ESG scoring systems often fail to accurately repre-sent the individual beliefs and sustainability preferences of investors – to hedge, profit or contribute to a better world (@Starks.2023 ; @Jambor.2023 ). Thus, ESG scores fail to be useful when applied during the decision-making process with real-world ESG investment products, particularly for thematic and impact ESG strategies (@Clements.2022, p. 454). The underlying implication is that ESG investment performance may vary significantly across different ESG strategies. As a result, the long-short factors sorted from the ESG scores may not reflect the premiums of these investment styles. 
+
+Besides this problem, a major hurdle arises when considering ESG score integration investment strat-egies, which is due to the lack of consistency between different rating providers (@Kotsantonis.2019). 
+
+These inconsistencies occur for several reasons. First of all, ‘benchmarking’ is used, where a company’s ESG performance is judged relative to its peers within an industry (Refinitiv) or a universal pool of companies (MSCI). This strategy can be problematic because a company’s ESG rating can be significantly influenced by the overall performance of its peers in their respective group. Even beyond benchmarking, rating agencies differ in their methodologies for evaluating ESG criteria. These variations are due to the different measures providers use, the weight they assign to different sustainability aspects, and the overall scoring framework they employ. As a result, the same compa-ny can receive significantly different ESG ratings, depending on the provider (@Berg.2022). Additionally, questions remain about the overall reliability of ESG scores themselves, potential bias-es in the data used by rating agencies and the effectiveness of enforcement mechanisms for ensuring data accuracy (@Lu.2024b, pp. 186–188; @Billio.2021; @GibsonBrandon.2021 ; @Eccles.2018).
+
+
+Therefore, because of the inherent bias in every ESG rating, there is a significant limitation in this area of research. One of the most common solutions scholars employ for this problem is to use sever-al ESG scores in their studies. Another, however, is utilizing ETFs (Fiordelisi, 2023; @Johansson.2020; Naffa & Fain, 2020). 
+
+This relieves researchers of the burden of choosing a score and provides a market-driven view on what constitutes ESG. While studies on the performance of broad ESG ETFs are common (Dumitrescu et al., 2023; Cunha et al., 2020; @Chiappini.2021), there is a lack of research focusing on different ESG ETFs as proxies for diverse ESG investment perspectives. This thesis explores the potential for this approach, with the goal of mitigating rating provider specific bias.
+
+After establishing the relevance of using ESG ETFs as proxies for different ESG preferences, this paper will then focus on the primary topic of this study: the performance of different ESG strategies under different market conditions, particularly those characterized by different levels of geopolitical risk. Scholars have concluded that whether there is premium or discount for the ESG factor depends on different market conditions and is greatly influenced by investor sentiment (Pástor et al., 2022; Ardia, 2020; Faccini et al., 2023). 
+
+The debate surrounding green asset performance revolves around its resilience during market downturns (Pástor & Vorsatz, 2020; Pisani & Russo, 2021). Although some studies suggest such assets can be seen as safe havens during uncertain times (Fiorillo et al., 2024), others show that they perform better in favourable economic conditions, showing a close alignment with luxury goods (Bansal et al., 2022; Pavlova and de Boyrie, 2022; @Oliyide.2023).
+
+As discussed previously, geopolitical tensions are often associated with adverse effects for financial markets. This factor has established links with climate change (@Anser.2021 ; @Nguyen.2023; @OLear.2016), yet there is a crucial knowledge gap with how this impacts green mar-kets and investor demand for various ESG strategies. While preliminary evidence suggests increased resilience of ESG stocks during geopolitical turmoil (Fiorillo et al., 2024) and lower volatility in al-ternative energy ETFs (Dutta & Dutta, 2022), a comprehensive analysis of both across different ESG ETFs within this context remains absent. This thesis, then, specifically focuses on the impact of ris-ing geopolitical risk on ESG ETFs.
+
+# 5	Research Question & Hypotheses
+
+Following the identification of the research problem, this section will review existing literature on the impact of geopolitical risk on green investments. Subsequently, it will formulate three research ques-tions, develop the associated hypotheses, and establish research objectives.
+
+
+## 5.1	Research Questions
+
+The relationship between geopolitical risk and green investment has remained relatively unexplored, primarily due to challenges in quantifying such risks accurately. This changed with Caldara and Iacoviello (2022), who introduced a GPR index that is constructed through automated news article analyses. Prior research has established that broader equity markets factor in geopolitical risk, with Caldara and Iacoviello (2022) showing that it negatively impacts U.S. stock returns. Additionally, Zaremba et al. (2022) highlight the GPR index’s potential to predict the cross-section of international stock returns. They posit that geopolitical risks can trigger emotional responses, leading to temporary market inefficiencies. 
+
+As for the green markets, existing studies have predominantly examined the impact of geopolitical risk on renewable energy investments (Dutta & Dutta, 2022; @Yang.2024 ; @Cheikh.2023 ), with limited evidence regarding ESG integration investment strategies and no evidence on other thematic ESG strategies. Investigations have mainly concentrated on volatility spillover and performance amidst market downturns (@Fiorillo.2024; @Sohag.2022). Notably, Fiorillo et al. (2024) found that highly performing ESG stocks mitigate the adverse effects of geopolitical risks. Moreover, Sohag et al. (2022, p. 10) explored the influence of geopolitical shocks on risk transmission within green markets, proposing that such events prompt investors towards green investments as a hedge against market volatility. 
+The combined findings of Fiorillo et al. (2024) and Sohag et al. (2022) therefore suggest ESG investment strategies might act as a safe haven during heightened geopolitical tensions. This potential safe-haven effect could be driven by a confluence of factors. 
+
+Firstly, geopolitical tensions accelerate policy changes, favouring clean energy and sustainable business, thereby benefiting the renewable energy asset class (@Sweidan.2021 , p. 337; @OECD.2021, p. 27; Dutta & Dutta, 2022, p. 525). They also further increase the valuation of green stocks and shift investor preferences towards green assets. Considering evidence on the alternative energy sector, Dutta and Dutta (2022) discovered a link be-tween a higher GPR index with lower risk for renewable asset ETFs. They posit that geopolitical risk influences oil price fluctuations, which in turn affects investor sentiment towards the alternative ener-gy sector, potentially stabilizing their returns (Dutta & Dutta, 2022, p. 518). This finding can be ex-plained by the growing appeal of renewable energy investments as safer alternatives during periods of geopolitical tension. 
+
+On the other hand, geopolitical tensions may pull the focus from long-term environmental goals to more immediate geopolitical concerns. Nguyen et al. (2023, p. 3) argue that rising geopolitical ten-sions could cause policymakers to prioritize other issues (e.g. energy security) over long-term envi-ronmental protection. This shift in focus could make it less likely for stricter environmental regula-tions to be implemented. This is exemplified by the EU’s recent regulation on electricity market de-sign that justifies the need for so-called capacity mechanisms by allowing coal-and-gas-fired power plants to be subsidized until 2028. This effectively prolongs the use of such plants (@COM2023148.14.03.2023) and therefore holds back environmental goals. This regulatory development also demonstrates how policymakers tend to prioritize short-term energy security over emissions reduc-tion.
+
+
+Apart from this, in July 2022, nuclear power was officially added to the EU Sustainable Taxonomy for sustainable activities (@CDREU20221214.09.03.2022). 
+
+Faced with the energy crisis triggered by the Russian invasion of Ukraine, Belgium has also decided to postpone its phasing out of nuclear energy by ten years, and Spain and Switzerland have followed suit as well but for 2035 and 2034 respective-ly (@Soytas.2022 , p. 241; @Weiss.2021 , p. 1). Lastly, about ten European countries  are building or have announced the construction of new nuclear power plants.
+
+
+Considering these recent developments and the evidence of time-varying effects of geopolitical risks on green assets (Cheikh & Zaied, 2023), this study investigates whether the findings of Dutta and Dutta (2022) continue to hold. Dutta and Dutta’s (2022) research focused solely on renewable energy ETFs, leaving a gap in our understanding of how the GPR index might affect other types of ESG ETFs. Additionally, this study asks whether the potential resilience of ESG investments translates to better returns of these ETFs, similarly to Bansal et al. (2022).
+
+Therefore, this study aims to address the following research questions:
+RQ1. Does an increase in the GPR index affect the returns of ESG ETFs?
+RQ2. Does an increase in the GPR index affect the volatility for ESG ETFs?
+Furthermore, previous research has established that this performance might be driven by shifts in the investor ESG preferences (Pedersen, 2021; Pástor et al., 2022). Therefore, this study also questions whether geopolitical risk influences investor demand for ESG ETFs.
+RQ3. Does an increase in the GPR index affects the demand for ESG ETFs?
+By exploring both performance and investor demand, this study seeks to provide a more comprehen-sive understanding of how ESG investments behave under conditions of heightened geopolitical risk.
+
+
+##5.2	Hypotheses Development
+
+According to the literature previously discussed, there are two most prominent channels through which geopolitical risk influences shifts in valuation of ESG investments: expectations of regulatory changes (@PASTOR.2012 ) and oil price fluctuations (@Lai.2023 ). 
+
+ESG ETF portfolios often include companies that operate in lower energy consumption sectors, those with greater renewable energy usage, and also those that are more energy efficient (@MSCI.2024c, @MSCI.2024d ; @FTSERussel.01.04.2024 ; @Solactive.2022 ).
+
+
+Logically speaking, then, it is plausible to assume that rising geopolitical risk might amplify investor demand for ESG investments. ESG strategies, which inherently involve decarbonizing portfolios, tend to lead to lower costs and subsequently better finan-cial performance compared to their non-ESG counterparts. This result becomes even more pro-nounced in times of oil price volatility as investors increasingly seek to mitigate exposure to fossil fuels (Dutta & Dutta, 2022, p. 524; OECD, 2021, p. 12; Sohag, 2022, p. 10).
+
+It remains unclear how rising geopolitical risk impacts investor behaviour and how this might vary depending on the motivations behind their ESG investment. If they are willing to enact social and environmental change, hedge climate risk or seek financial opportunities are just some examples of this. Furthermore, periods of heightened geopolitical risk, with potential delays or uncertainties in environmental policy implementation, could erode confidence in the stability and profitability of sus-tainable investments among financially driven ESG investors. Other than this, a drop in interest in ESG might ensue and investors may be dissuaded from considering climate-related risk. Similarly, investor demand for ESG products might decline due to reduced media coverage of these issues (@Stoddart.2023 , p. 276; @Painter.2023 , p. 1; @Downs.1972 , p. 80).
+
+
+These considerations lead to the following null hypothesis:
+H0: An increase in the GPR index does not impact the returns, demand, and volatility of ESG ETFs. 
+The multifaceted nature of ESG investors and the various approaches to integrating sustainability within these investments suggest that different ESG ETFs might react uniquely to geopolitical ten-sions. This reasoning informs the alternative hypothesis (H1):
+H1: An increase in the GPR index has heterogeneous effects on the returns, demand, and volatility of ESG ETFs as per the different types.
+
+#6	Data and Methodology
+
+This section provides detailed descriptions of the methodological framework used in the current study, the data, and their sources.
+
+##6.1	ESG ETFs
+
+In this study, the identification of relevant funds was conducted using the Refinitiv Eikon Fund screener, which allows for filtering funds that align with SRI principles. This preliminary screening process produced a shortlist of potential ESG ETFs, with a primary focus on global ESG ETFs. Subsequently, each shortlisted ETF’s prospectus was manually examined to confirm the explicit integration of ESG considerations, sustainability principles, and climate-related factors into their core investment philosophies. Furthermore, to ensure market representativeness and stability, only ETFs exceeding a threshold of $100 million in total assets under management were incorporated into the final sample. The complete list of selected funds is provided in Annex 1. 
+The period of study spans from November, 2016 to February, 2024. Daily closing prices, total return index, and total net assets were downloaded from the Thompson Reuters DataStream database. The selected ESG ETFs do not share a common launch date, and some funds have missing values in their returns data. To address potential biases and ensure data quality, robust data cleaning and preprocessing techniques were employed, including handling missing values and outliers. The final dataset of the ESG ETFs’ returns includes 108,571 daily observation points over the sample period. 
+The selected ESG ETFs were classified into two groups: (1) broad ESG ETFs, those which employ a systematic ESG criteria integration approach and (2) thematic ESG ETFs, those aligned with specific sustainability themes. The following provides more detailed information on how these ETFs are constructed.
+Broad ESG ETFs aim to incorporate ESG considerations into their investment strategies by selecting companies with high ESG performance and low carbon exposure, or by following ESG exclusionary criteria. They adopt a passive investment approach, building a portfolio that matches a benchmark index, which applies a systematic methodology to define a list of investable companies based on ESG metrics. Among the selected broad ESG ETFs, the most commonly used benchmark indices are from the MSCI, the Dow Jones Sustainability, and the FTSE Russell. In order to provide a better understanding of the composition of the portfolios in the present study, the construction methodologies of these indices will be explained in the following.
+
+Starting with the MSCI indices, these use the same eligible universe as the conventional MSCI World index, which comprises a diverse range of companies from 23 developed market countries  ( @MSCI.2020 , p. 4). MSCI ESG indices provide a structured, data-driven approach to sustainable investing with diverse ESG focus. MSCI classifies their ESG index proposition into four distinct categories: negative screening, ESG score integration, carbon reduction, and climate-aligned indices (@MSCI.2020 , p. 1).
+
+The basic level of ESG integration is represented by negative screening indices, such as MSCI ESG Screened. These indices simply exclude companies based on their involvement in controversial activities according to the UN Global Compact principles, such as those associated with controversial weapons, thermal coal, oil, oil sands, tobacco, civilian firearms, and nuclear weapons (@MSCI.2023 , p. 4). 
+
+Additionally, these MSCI ESG Screened indices aim for a 30% reduction in carbon emission intensity, compared to their parent indices ( @MSCI.2023 , p. 5). They are also reviewed quarterly, and the securities are weighted in proportion to their free float-adjusted market capitalisation (@MSCI.2023 , p. 5).
+
+In addition to negative exclusion, the ESG score integration indices, such as the MSCI ESG Leaders, utilise MSCI ESG ratings to evaluate companies’ proficiency in managing ESG risks and capitalising on related opportunities (@MSCI.2024e, p. 4). 
+
+Companies that are included in the indices must achieve a rating of ‘BB’ or better on a seven-point scale ‘AAA’ to ‘CCC’. Additionally, these indices target a market representation of 50% within each sector, thereby balancing ESG performance with market coverage (@MSCI.2024e p. 5). These indices are rebalanced semi-annually, and the securities are also weighted based on their free float-adjusted market capitalisation.
+
+The Carbon Reduction indices, such as the MSCI Low Carbon Leaders, are made to significantly reduce carbon emissions as measured by greenhouse gas emissions relative to sales (@MSCI.2024, p. 2). This methodology entails ranking and excluding the top carbon emitters and aims for at least a 50% reduction in carbon exposure compared to their parent indices. Similar to ESG integration, these indices aim to maintain sector, country, and regional weights to match to their parent indices.
+The MSCI Climate-Aligned Indices align with the goals of the Paris Agreement’s 1.5°C warming scenario (@MSCI.2024 ). 
+
+These indices select companies that are well-positioned for the transition to a lower-carbon economy and exhibit reduced climate-related physical risks (MSCI, 2024a, p. 3). To achieve these goals, the indices utilise specific metrics, such as the MSCI Climate Value-at-Risk, which aims for a 50% reduction in weighted average carbon intensity and at least a 5% reduction in aggregated value compared to the parent indices. Additionally, the MSCI Low Carbon Transition Score is used, targeting a 10% increase relative to the parent indices.
+
+The Dow Jones Sustainability indices include the largest 2,500 companies in the S&P Global Broad Market (@S&PGlobal.2024, p. 6). 
+
+The companies are selected based on their sustainability performance using a best-in-class approach according to the S&P Global Corporate Sustainability Assessment Score (CSA). This score is determined by an industry-specific questionnaire that focuses on relevant economic, environmental, and social criteria. These criteria vary depending on the industry, in order to reflect industry-specific drivers (S&P Global, 2024, p. 6). 
+
+The companies with an S&P Global CSA Score of less than 45% of the highest scoring company are disqualified from the eligible universe. The top 10% companies within each industry are then selected for inclusion.
+
+Lastly, FTSE Russell provides ESG indices consisting of eligible securities in the relevant underlying FTSE Global Equity Index Series (@FTSERussel.2023, p. 2).
+
+One offered approach is ESG Rating tilting, as seen in the FTSE Developed ESG index. Here, companies with high FTSE Russell’s ESG Scores see their weights increased, while those with low ratings have their weights decreased (@FTSERussel.01.04.2024, p. 11). These weights are rescaled to match the industry weighting of their parent indices. The indices are reviewed annually.
+
+FTSE Russell also provides ESG indices aimed at lowering carbon exposure, such as the ESG Low Carbon Select Index. This index begins by excluding companies involved in controversial product activities. After this, the weights of the index’s constituents are reduced in proportion to their exposure to fossil fuels or carbon emissions. For instance, the companies with lower exposure to fossil fuels or carbon emissions may see an increase in their weight (FTSE Russel, 2024, p. 3).
+
+The second group of ESG ETFs analysed in this study are themed ESG ETFs. These ETFs are dedicated to the following themes: clean energy, IT, healthcare, circular economy, and infrastructure. The methodologies employed by thematic index providers vary in terms of transparency, however, and so they are comparatively more difficult to analyse. Therefore, while the general approach of common index providers will be outlined to illustrate how the indices are constructed, only the clean energy theme will be extensively detailed. A thorough description of the index methodologies for the other themes will be omitted.
+
+The ETFs considered for the clean energy theme in this study are those that are dedicated to investments in renewable energy, such as solar, wind, and low-carbon energy sectors, and are aimed at facilitating the transition to cleaner energy sources. Among the selected ETFs, Solactive, Clean Edge, MAC Indexing, and MarketVector are the most commonly used index providers. 
+
+The Solactive index provider utilises both pre-existing sector classification schemes and machine learning tools to identify eligible companies within their thematic index (@Solactive.2022 , p. 4). Initially, companies within the index are selected based on their fulfilment of key requirements, and on providing clean energy services or producing clean power. Following selection, the index components are assigned equal weights, and are then adjusted according to factors such as liquidity, market capitalisation, and maximum ownership to ensure compliance with predefined weight thresholds (@Soloactive.2023 , p. 9).
+
+
+In contrast, MAC Indexing adopts a distinct approach by selecting companies that are traded on developed countries’ stock exchanges and derive a substantial portion of their revenue from solar business activities. This selection process draws from S&P Capital IQ and involves an algorithmic scan of company descriptions, with the aim to identify relevant candidates within the solar sector (@S&PDowJonesIndices.2023 , p. 6). Stocks within the index are initially assigned raw weights based on a standard float-adjusted market capitalisation weighting scheme. Additionally, stocks with a Solar Exposure Score of 0.5 have their float-adjusted market capitalisation halved to moderate their impact on the index (S&P Dow Jones Indices, 2023, p. 12).
+
+MarketVector adopts yet another approach, defining its investable universe as companies that are traded on developed market exchanges. Further selection criteria include companies that fulfil the following: those that derive a significant portion of their revenue from renewable energy sources, or related technologies; those dependent on such sources for their operations in general or for energy generation; those which build products aimed at reducing energy consumption (@MarketVectorIndexes.2024 , p. 175). Components within this index undergo quarterly reviews, and their weights are determined proportionally to their free float adjusted market capitalisation, with a maximum cap of 8%.
+
+Regarding the IT theme, this thesis will explore funds targeting such themes as artificial intelligence, cybersecurity, digital security, digitalisation, and semiconductors. These funds invest in companies that drive technological advancements and innovation. The indices used for these themes are STOXX Global Digital Security, MSCI World Information Technology, and MSCI ACWI IMI Semiconductors & Semiconductor Equipment. 
+As for the healthcare theme funds, these select companies involved in breakthrough healthcare technologies and innovations. The indices used in the ETFs selected for this study for this theme include STOXX Global Breakthrough Healthcare and ROBO Global Healthcare Technology and Innovation. 
+
+Lastly, the circular economy theme includes funds that invest in companies that promote sustainability, circular economy principles, green building, and waste reduction. Benchmarks include indices like ECPI Circular Economy Leaders Equity, MSCI Global Green Building, and MSCI ACWI Sustainable Impact.
+
+The STOXX index provider’s eligible universe includes companies that are traded in both developed countries and emerging markets (@STOXX.2024 , p. 328). A company is considered for the index if more than 50% of its revenues are generated within sectors associated with the predefined themes. The index uses the FactSet Revere Business Industry Classification System data set, whose unique content sets provide a dynamic industry taxonomy. The FactSet bottom-up approach involves FactSet analysts and sector specialists reviewing a company’s products and services and mapping them to their proprietary list of 10,000 standardised products and services ( @Phillips.2016 , p. 16). 
+
+The highly granular and accurate sector and industry classification allows a detailed breakdown of companies’ revenue sources, helping to identify and select businesses with substantial exposure to specific themes. The indices are reviewed annually and are value-weighted. Additionally, STOXX excludes companies that are non-compliant based on the Sustainalytics Global Standards Screening assessment. This assessment identifies companies that violate or are at risk of violating commonly accepted international norms and standards, as dictated in the United Nations Global Compact.
+
+MSCI thematic indices are revenue based. Whether a company can be classified under a theme is determined by one of two measures developed by MSCI: The Global Industry Classification Standard or the Sustainable Impact Metrics. Companies must generate cumulatively at least 50% of their sales from a specified industry or one or more of the Sustainable Impact Metrics’ categories to be incorporated in a theme (@MSCI.2024c , p. 4). 
+
+Lastly, the ECPI index provider employs a comprehensive analysis framework to ascertain the ECPI ESG ratings of companies. This framework is based on 80 key performance indicators, encompassing both quantitative and qualitative non-financial metrics ( @Confluence.2024a , pp. 4–5). ECPI’s proprietary rating scale ranges from ‘NE’ to ‘EEE’, along 10 notches. The universe of eligible securities comprises those traded on developed countries’ exchanges, possessing an ECPI ESG rating above ‘EE’. From this initial selection, ECPI constructs thematic portfolios tailored to specific sustainability themes. For instance, for the Circular Economy theme, the following circular business models and industrial sectors are considered: Circular Supplies, Resource Recovery, Product Life Extension, Sharing Platforms, and Product as a Service. These thematic portfolios are equally weighted and are rebalanced semi-annually ( @Confluence.2024b , p. 1).
+
+
+##6.2	GPR and other relevant data
+
+To analyse geopolitical risk, this study utilises the GPR index  developed by Caldara and Iacoviello (2022). Figure 2 depicts the evolution of the index over the analysed period. This index is constructed from textual analysis within the digital archives of prominent newspapers from the United States (such as the Chicago Tribune, Los Angeles Times, USA Today, Washington Post, The New York Times and The Wall Street Journal), the United Kingdom (including The Financial Times, The Daily Telegraph, and The Guardian), and Canada (The Globe and Mail). The construction of the index involves a dictionary-based method where a predetermined set of words related to geopolitical events (e.g., ‘war’, ‘threat’) are used to identify related articles. It then quantifies the proportion of articles that mention negative geopolitical events and the threats associated with them. As detailed by Cal-dara and Iacoviello (2022, p. 1022), the index offers a real-time reflection of geopolitical tensions as they are perceived by the media, the public, investors globally, and policy makers. Despite these benefits, however, it is critical to recognise the index’s reliance on various sources, as this may raise concerns over its accuracy and reliability. Furthermore, there is also the possibility of biases due to ideological leanings.
+
+The GPR index is segmented into ‘geopolitical threats’ and ‘geopolitical acts’, representing the antic-ipation and realisation of geopolitical events. This is so because global geopolitical threat risk and actual geopolitical actions have significantly different effects on the correlation of global stock mar-kets (Lai et al., 2023). For the purposes of the present study, the daily global geopolitical threat index is used, as geopolitical threats have been shown to have a greater adverse effect on stock returns than geopolitical acts (@Salisu.2022 , 2022, p. 905).
+
+It is argued that geopolitical threats are more pertinent to investor sentiment and market outcomes because they introduce uncertainty and anxiety among investors, leading to increased market volatility and reduced investor confidence. Furthermore, geo-political threats often capture ongoing conflicts that may not have yet culminated in actual events, but still have a profound impact on market expectations and sentiments. In this sense, it is not necessary for an event to occur for it to affect the stock market; the mere threat of an event can be sufficient to influence investor decisions and shape market outcomes. By examining geopolitical threats, this study aims to provide insights into how investors respond to potential risks and how these responses impact stock returns.
+
+The other variables used for the analysis are the volatility index and risk factors. The VIX is used for the volatility index and is sourced from the Chicago Board Options Exchange . This index reflects volatility expectations in financial markets and is calculated from the S&P 500’s pricing of options. For the risk factors, the augmented Fama and French three-factor model is utilised, with the inclusion of a momentum factor as proposed by  @Carhart.1997 .
+
+This model incorporates market risk (excess market return) and three other factors based on key observations: size (smaller companies tend to outperform larger ones), value (value stocks outperform growth stocks), and momentum (past posi-tive returns predict future outperformance). This approach controls for effects attributable to these factors and thus allows researchers to isolate the impact of geopolitical risk on stock returns. By in-cluding these factors, the model provides a comprehensive examination of stock returns, accounting for market-wide risk exposures, the size effect, the value premium, and the momentum phenomenon. This study uses these factors for the 23 developed markets referenced by the MSCI World index, and the data for these factors were obtained from the Kenneth French data library .
+
+
+# Methodology
+
+This study employs a three-step approach to investigating the impact of rising geopolitical risk on ESG investments. The first step examines the relationship between excess returns of ESG investment funds and rising geopolitical tensions. The second delves into the influence of the GPR index on investor demand for ESG products by analysing fund flows. Finally, the third step assesses the volatility of these ESG ETFs. The following section will elaborate on the methodologies employed in each step.
+
+## Risk-Adjusted Returns
+
+To analyse the effects of geopolitical risk on the time-variability of risk-adjusted returns of ESG ETFs the study adopts the methodological approach of Bansal et al. (2022). Specifically, the rolling regression technique is used to capture trends in abnormal returns. Firstly, this study uses rolling regressions to estimate Carhart’s (1997) four-factor model alpha with estimation windows of 90, 120, and 180 days, as specified with the following equation:
+
+	$$R_{i,t}=\alpha_\ +\beta_1\bullet MK{T.RF}_t+\beta_2\bullet SMB_t+\beta_3\bullet HML_t+\beta_4\bullet MOM_t+\epsilon_t$$
+	(1)
+	$R_{i,t}$ is the excess return for ESG ETF i over the risk-free rate at time t
+$MK{T.RF}_t$ is the market factor at time t
+$SMB_t$  is the size factor at time t
+$HML_t$  is the book-to-market or value factor at time t
+$MOM_t$ is the momentum factor at time t
+$\beta_1$,\ $\beta_2$,$\beta_3$,$\beta_4$ are the corresponding factor coefficients
+$\epsilon_t$ is the error term
+This dynamic estimation approach allows for capturing the time-variation of abnormal returns. 
+Regarding the second step, to quantify the difference between alphas during times of high and low geopolitical risk, an indicator variable for high geopolitical risk is incorporated in a standard time-series regression:
+
+To account for any possible time-series correlations of regression residuals, standard errors for the regression coefficients are estimated using the Newey–West procedure  @Newey.1987 
+
+
+## Fund Flows
+
+To analyse the impact of geopolitical risk on the demand for ESG ETFs, in the spirit of the methodologies by Matallín‐Sáez (2020) and Bollen (2007), this study analyses the relationship between the GPR index and ESG fund flow performance. Firstly, the percentage fund flows are calculated using already established methods, used in prior literature (  @DelGuercio.2002 ), by first estimating the dollar amount of total net flow, and then estimating the percentage change, as follows:
+
+agged flow 
+\epsilon_t is the error term 
+The past performance indicator variable is included to account for previous return effects, since numerous studies have found that fund flows respond to previous performance ( @Ippolito.1992  Ippolito, 1992; @Barber.2016 ; @Cashman.2012 ).
+
+
+## Volatility
+
+To investigate the influence of the GPR on the volatility of ESG ETFs, a two-stage methodology is employed (Dutta & Dutta, 2022). The first stage utilizes a Markov Regime-Switching (MRS) autoregressive model, which includes two states: periods of low volatility (State 1) and periods of high volatility (State 2). This model is particularly effective at capturing the dynamic shifts in market conditions. One key advantage is that pre-definition of the two aforementioned states is not necessary, a process traditionally requiring expert judgment and thus susceptible to potential misclassification of financial stress episodes. Furthermore, the MRS model inherently captures the probabilities of transitioning between these states, effectively modelling them as a hidden Markov chain. The adoption of a two-state model approach also aligns well with the well-documented phenomenon of volatility clustering in financial markets (@Liu.2012 ; @Giner.2023 , p. 2), which demonstrates the tendency for markets to experience cycles of elevated and reduced volatility.
+
+
+
+As depicted in Figure 2, the initial stage involves estimating separate models for the expected ESG ETF returns: one for State 1 and another for State 2. The transition between these states is governed by probabilities and solely depends on the current state adhering to the principles of the Markov process. Figure 2 further illustrates these transition probabilities, represented by ajk (where j and k denote low and high volatility states respectively). 
+In both models, the dependent variable is the logarithmic return of the ESG ETF at a specific point in time (t). The independent variables comprise the logarithmic return at the previous time period (t-1) and the VIX at time t-1. The inclusion of the VIX is supported by prior research ( @Sarwar.2014 ; @Durand.2011 ) 
+
+
+
+
+To estimate the model parameters and identify the state changes, the Expectation-Maximization algorithm is employed (@Hamilton.1990 ). This iterative algorithm utilizes observed returns, to deduce the underlying autoregressive models’ parameters, states, and transition probabilities.
+
+
+These probabilities represent the likelihood of being in either the low or high volatility state at each time point, given the observed data. To evaluate the overall fit of the MRS model, the study utilizes the Regime Classification Measure (RCM), introduced by Ang and Bekaert (2002).
+	RCM=100s^2\ (1/T)\sum_{t=1}^{T}\prod_{i}^{s}\pi_{i,t,} 	(8)
+	 s is the number of states,
+T is the number of observations,
+\pi_{i,t} is the probability of remaining in the state r at time t	
+The RCM’s value ranges from 0, perfect regime classification, to 100, no classification. Lower RCM values are preferred as these indicate a better fit of the model.  
+The second stage is employed to estimate the impact of the GPR index on the volatility of ESG ETFs. The probabilities of staying in the low or high volatility, as calculated in the first stage, are the dependent variables (see Figure 2). The independent variable is the GPR index. To render the probabilities compatible with a linear regression model, a logit transformation is applied. 
+The following regression equation is used to examine the influence of the GPR Index on the volatility of ESG ETFs:
+
+	y_t=ln\frac{\pi_t}{\pi_t-1}=\lambda_0+\lambda_1ln(GPR_{t-1})+\varepsilon_t  	(9)
+	y_t is the natural logarithm of the ratio of the probability of a low volatility state and a high volatility state at time t
+\pi_t is the filtered probability of remaining in the state 1(or transitioning to the state 2) at     time t 
+GPR_{t-1}is the GPR threat index at time t-1
+\ \lambda_0 is the intercept coefficient
+\lambda_1is the effect of the log GPR index
+\varepsilon_t is the error term 
+Furthermore, \lambda_0 represents the baseline log odds of transitioning between volatility states, while \lambda_1\ measures changes in these log-odds in response to changes in the GPR index. 
+Contrary to Dutta and Dutta (2022), this study avoids using the problematic arcsine transformation. @Warton.2011 
+
+
+were critical of this method for its limitations in variance stabilization and interpretability. Additionally, compared to Dutta and Dutta (2022), who used different number of previous observations of the GPR index for each ETF, this study utilizes a three-day moving average of the GPR index, with only the previous day observation. This decision was made to improve comparability of the effect of the GPR index between different ESG ETFs
+
+# Results
+
+This section presents the results of the empirical analysis conducted in this thesis. It begins with a summary of the historical performance of ESG ETFs. Next, it analyses the impact of the GPR index on risk-adjusted returns, as well as the fund flows of ESG ETF investments. Following this, it exam-ines how the GPR index affects the volatility of returns, using a two-stage MRS model for both ESG ETF portfolios and individual funds.
+To assess how increases in geopolitical risk impact ESG investments, three portfolios were created: one with broad ESG ETFs, another with thematic ESG ETFs, and a third with three MSCI World ETFs. Each portfolio was constructed using an equally weighted approach, also known as naïve di-versification, which assigns equal weight to each ETF holding in a portfolio. This approach is com-monly used in portfolio studies on SRI funds, such as @Bauer.2005  Bauer et al. (2005). Furthermore, similar to methodology of @Dumitrescu.2023  Dumitrescu et al. (2023), difference portfolios were constructed to isolate outperfor-mance attributed to ESG criteria. These portfolios compared the ESG portfolios with the conventional market portfolio. The difference portfolios also mimicked a long-short hedge of the ESG ETF portfo-lios and the benchmark, and these were rebalanced daily.
+This approach of analysing the performance of ESG ETFs by building portfolios simplifies the as-sessment of long-term fund performance. It achieves this by circumventing the limitation of relying on detailed historical records for each individual fund. This method was particularly useful for the current study since some of the data for the selected sample was missing, and so conducting detailed analyses of certain funds would have been impractical. 
+To conduct a thorough evaluation of the ETFs’ performance, the analysis covered four distinct peri-ods: (a) the full period from November 2016 to February 2024, (b) from November 2016 to January 2020, (c) the second-half period from January 2020 to February 2024, and (d) the last two years from January 2022 to February 2024. This approach was taken in order to shed light on the impact of sig-nificant market crashes and periods of rising geopolitical tensions, especially the recent energy crises following the COVID-19 pandemic, the Russian invasion of Ukraine and the 2023 escalation of the Israeli-Palestinian war.
+
+
+
+# 8	Discussion
+
+In this section, the findings from the empirical analysis are interpreted to address the research ques-tions and verify the corresponding hypotheses. Moreover, these insights will be contrasted with exist-ing literature, highlighting how the obtained results align with or diverge from previous studies.
+The comparative analysis of the thematic and broad ESG ETFs’ historical performance showed di-verse patterns in abnormal returns. Notably, the broad ESG ETFs exhibited positive risk-adjusted returns during the first subsample (2014-2020), and maintained this in the subsequent subsample (2020-2024), despite some declines in performance. The thematic ESG ETFs showed positive risk-adjusted returns in the first subsample, but during the second (2020-2024), which was marked by heightened geopolitical tensions, they exhibited negative alphas, indicating a decline in performance. These patterns illustrate the time-varying nature of ESG performance and align with findings from previous studies that suggest that ESG performance might fluctuate depending on external factors, as measured by several news-based measures (Pástor et al., 2022; Ardia, 2020; Faccini et al., 2023). 
+
+
+Lastly, when analysed during different levels of the GPR index, the thematic ESG ETFs underper-formed during times of high levels of risk, whereas the performance of the broad ESG ETFs was more aligned with the benchmark. Therefore, in addressing the first research question, regarding the impact of rising geopolitical risk on the returns of ESG ETFs, the differential abnormal returns of the thematic and broad ESG ETFs in response to geopolitical risk support the alternative hypothesis (H1), which posited that the effect of an increase in the GPR index on the returns of ESG ETFs varies by fund type. 
+The analysis of the risk-adjusted performance of the long-short portfolios, which captured the outper-formance compared to the benchmark, revealed a negative effect of increases in the GPR index on the returns of both the ESG integration and thematic strategies. This observation challenges the re-cently proposed notion that ESG investments might be acting as safe havens during market down-turns. 
+
+Studies like Nofsinger and Varma (2014) highlighted a consistent positive alpha of an SRI minus conventional portfolio at 1.66% during the stock market crises between 2000 and 2011. By contrast, the current study demonstrated no significant alpha for the long-short broad ESG portfolio and even significantly negative alpha for the thematic long-short portfolio during the geopolitical conflicts of 2022-2024. This suggests that the protective features associated with ESG investments may not ex-tend to periods characterised by geopolitical uncertainty.
+
+From this perspective, the findings provided in this thesis align more closely with the conclusions of Bansal (2022), who suggested that ESG assets are more likely to outperform during stable market conditions. This is further corroborated by Pavlova and de Boyrie (2022) and Kanuri (2020), who argued that ESG investments do not uniformly protect against market downturns.
+
+Turning now to the second research question, about the effect the GPR index has on ESG ETF de-mand, this thesis reported significant outflows during high-risk periods in the broad ESG ETFs, espe-cially those funds that used negative screening and systematic ESG score integration investing ap-proaches. In contrast, the fund flows of the thematic ESG ETFs were less and their effect was not statistically significant, suggesting that geopolitical risk does not have a clear-cut negative impact on the demand for these types of funds. This consequently implies that the null hypothesis (geopolitical risk has no effect on the demand for ESG ETFs) cannot be universally accepted or rejected, but rather the impact geopolitical risk has varies by fund category. Thus, this finding supports the alternative hypothesis (H1), that, depending on the type of fund, the effects of increased geopolitical risk on the demand for ESG ETFs are heterogeneous.
+These findings also corroborate existing literature which suggests that decreases in demand for ESG investments coincide with periods of market stress. For instance, these findings are consistent with D’Hondt et al. (2022, p. 7), who reported a reduced exposure to ESG factors in investor portfolios during the 2008 financial crisis, and with Döttling & Kim (2024, p. 435), who documented a decline in SRI fund flows during COVID-19.
+
+The current study conflicts with the evidence provided by Pástor and Vorsatz (2020b). These re-searchers observed that investors favoured mutual funds with high sustainability ratings and exclu-sion criteria during market crises, thus implying that they preferred investments perceived as ethically sound or less risky. The current study’s findings, however, suggest that ESG funds are not universal-ly viewed as less risky during all types of market crises, particularly those related to geopolitical uncertainty. This observation can be explained in light of the recent regulatory developments in the European Union that relaxed standards on fossil fuels and nuclear energy to enhance national energy security. 
+
+Supporting this argument, Krueger et al. (2020) stated that institutional investors are primarily con-cerned with regulatory changes. It is therefore possible that the recent decrease in demand for ESG integration funds was caused by shifts in investor preferences as they were more concerned with hedging against transition risks. These preferences likely shifted due to regulatory leniency towards fossil fuels and an increased focus on energy security, including the prioritisation of nuclear energy. As geopolitical tensions escalated, the likelihood of these changes being reversed grew, adversely impacting the demand for ESG ETFs.
+An alternative explanation for the decrease in demand for ESG ETFs is related to the Anti-ESG cam-paign launched by right-wing parties in the U.S. This campaign may have prompted investors to re-evaluate their attitudes towards considering ESG criteria when investing. It gained significant traction in 2022 and aimed to discredit the ESG movement, portraying it as a serious encroachment on free-market capitalism and national security ( @Padfield.2023 , p. 291;@Crews.2023 , p. 2). 
+
+Furthermore, Florida Governor Ron DeSantis signed comprehensive anti-ESG legislation into law in May 2023, which took effect in July 2023. This law prohibits ESG-conscious investment decisions and the ESG-conscious exercise of voting rights in state and local public employee retirement systems. It also prohibits financial institutions from boycotting certain industries, describing such actions as “unsafe and unsound practices” (@FloridaHouseofRepresentatives.2023 , p. 6). The campaign’s focus on highlighting the alleged flaws and biases of ESG ratings and the supposed threat of ‘woke capitalism’ may have eroded trust in the ESG investment approach and decreased the necessity for institutional investors to use said approach, leading to a decrease in demand for ESG ETFs.
+
+
+The absence of a significant negative impact on the flows of thematic ESG funds suggests that inves-tors are loyal and willing to accept negative returns. This loyalty indicates that investors are not with-drawing from thematic ESG funds despite their underperformance, possibly due to a belief in their long-term value or the non-financial attributes these funds embody, such as environmental benefits or social impact. In contrast, the broad ESG ETFs, which demonstrated performance comparable to the benchmark, saw significant outflows as the GPR index increased. This disparity in investor behaviour may be due to differing motivations underlying these two investment styles: social im-pact/opportunity seeking versus risk hedging. 
+
+While thematic ESG investors prioritise social and environmental outcomes, broad ESG ETF inves-tors might be more diversely motivated and perhaps include a significant proportion driven by finan-cial return expectations or risk hedging. These investors’ motivations are more short-term, being more sensitive to market conditions or perceived better opportunities, and so they may reallocate their funds more quickly. The current study’s findings closely align with Giglio et al. (2023) who high-lighted a critical nuance in investor motivations, that considerable heterogeneity exists in ESG return expectations and investment motivations.
+
+Finally, addressing the third research question, about the effect of the GPR index on the volatility of ESG ETFs, the results showed that the ESG ETFs experienced increased volatility alongside increas-es in the geopolitical risk index, suggesting that these types of funds are vulnerable to broader market dynamics. However, these effects were considerably weaker compared to the benchmark. The evi-dence suggests a rejection of the null hypothesis, as significant changes in the likelihood of transi-tioning to the high volatility state were observed in response to increases in the GPR index. Moreo-ver, the alternative hypothesis is supported, indicating that the impact of geopolitical risk on volatility is not uniform across different ESG ETFs. Therefore, broad ESG ETFs are more affected by geopolit-ical risk compared to thematic ETFs, and this highlights the diversity in how different ESG invest-ment strategies respond to geopolitical tensions.
+
+While this finding contradicts the notion that ESG investments act as safe havens, as conceived by Dutta and Dutta (2022) and Sohag et al. (2022), it aligns somewhat with the results of Balcilar et al. (2018), which showed that ESG indices are not fully shielded from common market stress. The indi-vidual fund analysis also revealed that some themes are more affected, such as the information tech-nology theme. Contrary to the findings of Dutta and Dutta (2022), the volatility of alternative energy ETFs was found to be significantly positively impacted by the GPR index, supporting evidence by Cheikh & Zaied (2023). 
+
+The aforementioned differences can be attributed to the fact that different sample periods had been analysed, and that Dutta and Dutta (2022) used the GPR index; this comprises both GPR acts and threats, while the current study focused on the GPR threat index only. The individual fund analysis indicated that European-focused renewable energy demonstrated lower volatility compared to the benchmark during the times of rising geopolitical risk (not reported in the results). This evidence suggests that a good avenue for further research would be in the renewable energy sector. The find-ings of this thesis align with recent evidence on the impact of the Russian-Ukraine war on renewable energy and fossil fuel energy by Nerlinger and Utz (2022, p. 6). @Nerlinger.2022  This suggests a nuanced investor response, where thematic ESG investments may be perceived as less susceptible to geopolitical dis-ruptions compared to broader ESG categories. 
+
+# 9	Limitation and Further Research
+
+This study has made significant contributions to our understanding of the impact of geopolitical risks on ESG investment performance. Further research would be beneficial, however, as the data sources and methodologies employed came with inherent limitations. This section will describe these limita-tions.
+One limitation pertains to the dataset’s reliance on funds listed in Refinitiv Eikon, which, while com-prehensive, lacks extensive historical records for individual funds. Future research could mitigate this issue by incorporating a more inclusive data source that provides comprehensive historical data, en-suring a broader representation of ESG funds over time.
+Furthermore, the analysis of ESG ETFs was primarily confined to developed markets. This limited scope may not capture the nuanced dynamics of ESG investments in emerging markets, where differ-ent regulatory and economic conditions could lead to varied responses to geopolitical risks. Expand-ing the geographical scope in future studies could provide a more holistic understanding of global ESG investment trends and strategies.
+Additionally, the study analysed only two types of sustainability investment styles: broad and themed. This narrow focus may not accurately reflect the diversity of investor sustainability prefer-ences. A more varied representation of investment styles could offer deeper insights into how differ-ent ESG strategies perform under geopolitical stress, potentially tailoring findings more closely to investor needs and preferences.
+The reliance on the GPR index as the primary measure of geopolitical tensions introduced another limitation. The GPR index, derived from English-speaking media, may reflect a Western media bias, potentially skewing the perception of geopolitical risks. Future studies could consider incorporating additional measures of geopolitical risk, including non-English media sources such as those created by  @Lu.2024   Lu and Liu (2024) and alternative indices that capture geopolitical acts and overall geopolitical contexts on a country-specific basis. The analysis in this study differentiates between geopolitical threats and actions; however, a more nuanced approach that includes an aggregate GPR assessment or country-specific GPR indices could offer a richer understanding of geopolitical dynamics. Future studies could explore these additional dimensions to provide a more robust analysis of geopolitical risks.
+From the methodological perspective, with regard to the abnormal returns analysis, this study em-ployed the Carhart (1997) four-factor model to estimate alphas. Although robust, this model may not be capable of fully explaining the variances in returns due to its inherent limitations. Employing dif-ferent asset pricing models could potentially uncover other more precise influences on ESG ETF per-formance. With respect to regression analysis in general, the fit of the model could be improved by including control variables. Lastly, the adoption of a two-state MRS model assumes a binary division of regimes, potentially oversimplifying the intricate dynamics that impact ESG ETFs. 
+
+The use of equally weighted portfolios introduces specific biases, primarily related to transaction costs. These biases are significant and can affect the study’s profitability analysis. The shorting costs, particularly with the financing costs of the short leg of large and liquid ETFs, can consume a substan-tial portion of tradable factor alphas ( @Johansson.2020 
+
+2020). Future research should account for these costs to present a more accurate depiction of net returns.
+
+Lastly, since the findings were primarily applicable only to the markets and periods analysed, their applicability to other contexts or future periods is limited. Given that market dynamics and geopoliti-cal conditions vary widely across different regions and periods, the findings will likely not translate to other contexts or time frames directly. Moreover, while this research sheds light on the correlations between geopolitical risks and ESG investment performance, it does not establish causality. Future studies could employ longitudinal data or causal inference models to further elucidate these relation-ships, which could potentially lead to more definitive conclusions about cause and effect.
+
+In summary, this Master’s thesis provides the groundwork for understanding the relationship between geopolitical risks and the performance of different styles of ESG investments. However, considering the aforementioned limitations, future research should aim to incorporate a broader dataset, possibly including more diverse geopolitical indices and ESG strategies reflective of varying investor prefer-ences. Expanding the geographical scope to include emerging markets and employing methodological refinements could also provide deeper insights. 
+
+
+10	Conclusion
+
+This thesis has investigated the influence of geopolitical risk on green investments, particularly ex-amining how various equity ESG investment styles react during times of geopolitical instability. By choosing passively managed ESG ETFs, the analysis was able to minimise ESG ratings specific bias, representing market view on what constitutes ESG and adapt as ESG rating methodologies evolved over time (Fiordelisi, 2023). This approach not only downplayed the influence of individual rating providers but also allowed for a comparative analysis of the performance of ESG portfolios designed to meet diverse sustainability preferences. The study assessed whether divers ESG investments styles exhibit safe-haven characteristics and evaluated the stability of investor preferences for holding green assets amid such risks. Additionally, the global orientation of ESG-oriented ETF investment strate-gies allowed us to take an international rather than country-specific perspective. 
+By employing a robust statistical analysis such as using regression of rolling Carhart (1997) four factor model alphas, the study was able to capture the time-variability of risk-adjusted returns of ESG ETFs conditioned on different level of geopolitical threats as perceived by the media. In other words, this method allowed for a dynamic assessment of ESG performance, highlighting shifts from positive to negative abnormal returns that coincided with escalating geopolitical environment. Furthermore, this study examined the changes in demand for these ETFs in response to geopolitical risks. Particu-larly, analysing the cash inflows and outflows of these ETFs using regression analysis of the effect of geopolitical risk. Lastly, a two-stage MRS model was employed to investigate the changes in the volatility of the ESG ETFs. This sophisticated approach helped to differentiate the periods of low and high volatility and find correlation between geopolitical shifts and the probabilities of switching be-tween different volatility states. 
+
+Primarily this study contributed to the literature examining the performance of ESG investments un-der different market conditions. Compared to the other studies that looked at the performance during economic downturns (Bansal et al., 2022) or COVID-19 pandemic (Piserà & Chiappini, 2024), the focus was put on the performance characterized by different levels of geopolitical risk as proxied by the geopolitical threat index of Caldara and Iacoviello (2022), emphasising the importance of non-economic stress and international relations for the performance of ESG portfolios and investor de-mand for sustainability investments. Findings revealed, that contrary to prevailing assumptions (Piserà & Chiappini, 2024; Dutta and Dutta, 2022; Sohag et al., 2022), ESG investments do not in-herently exhibit resilience in the face of geopolitical disturbances. Both the risk-adjusted performance and volatility of most ESG investments styles have been adversely affected, indicating a susceptibil-ity to global political unrest. This challenges the prevailing notion that ESG investments are act as a safe haven during geopolitical crises and suggests that, like traditional investments, ESG funds are vulnerable to global economic and political disruptions. 
+Secondary, this thesis has revealed that that geopolitical news similarly to the climate news, pandem-ic, announcement that the performance of Ardia et al. 2023, Paster et al., 2020; Fiordelisi et al., 2023) effect the demand of the ESG investments, influencing their performance. Thereby ESG portfolios perform better during times where geopolitical issues are less covered.
+
+Additionally, the research has highlighted that rising geopolitical tensions can diminish demand for ESG integration ETFs and threaten the viability of climate change mitigation plans. This suggests a critical need for a re-evaluation of policy frameworks to support a transition to energy efficiency in geopolitically sensitive times. Moreover, the findings of this study indicate a heterogeneous effect of geopolitical risks on ESG ETF demand, contingent on the sustainability investments style of fund. This evidence accentuated the existence of to the diverse motivations for holding ESG portfolios, with thematic ESG investors prioritizing social and environmental outcomes holding their positions despite the geopolitical shock, while broad ESG ETF investors display motivations driven by finan-cial returns or risk hedging, leading to a quicker reallocation of funds in response to market condi-tions or perceived better opportunities. 
+Given these findings, it is advisable for stakeholders in the green investment to consider geopolitical risks as a significant factor in investment decision-making. Practically, they provide insights for in-vestors and fund managers about the potential risks and behaviours of ESG ETFs in geopolitical con-texts. From the risk management perspective, for the investors that follow ESG score integration ap-proaches it is advisable to also add some thematic ESG ETFs to increase performance. Policymakers should also note these dynamics to develop more informed and robust regulations that promote sus-tainable investments effectively, particularly in geopolitically sensitive periods. 
+
+Lastly, this study, while extensive, encounters limitations due to its dependency on the Refinitiv Ei-kon dataset, which lacks comprehensive historical records for certain funds and is confined to devel-oped markets. Enhancing future research could involve incorporating more expansive historical da-tasets and broadening the geographical scope to encompass emerging markets. Furthermore, a more thorough exploration of diverse ESG investment strategies and the inclusion of alternative measures of geopolitical risk, such as indices derived from non-English media sources, would provide deeper insights into the dynamics of ESG investments under geopolitical stress. Additionally, the inclusion of transaction costs in subsequent analyses is imperative for rendering a more precise evaluation of the viability of ESG investments across varied market conditions.
+
+@Sadibaqosev.2024
+@Bull.2020
+@Bull.2020b
+@Esfandiary.2016
+@Zorri.2023
+@Parveen.
+@Scholten.2018
+@Melly.2020
+@Pham.2021

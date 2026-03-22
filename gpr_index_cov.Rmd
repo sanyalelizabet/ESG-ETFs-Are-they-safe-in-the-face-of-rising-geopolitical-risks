@@ -1,0 +1,106 @@
+---
+title: "Untitled"
+author: "Elizabet Sanyal"
+date: "2024-04-19"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r mrs_estimation_themed, echo=FALSE}
+
+## I am here only including those funds that have full data before COVID so at least 50% of the full sample, not to escalate the coefficients as these will include mostly periods of war and crisis
+missing_data_funds <- data %>%
+  ungroup() %>%
+  filter(ISIN %in% unique(c(isin_vector_thematic))) %>% # Filter relevant ISINs
+  dplyr::select(ISIN, date, returns) %>%
+  distinct(date, ISIN, .keep_all = TRUE) %>% # Remove duplicate entries
+  pivot_wider(names_from = ISIN, values_from = returns) %>% # Reshape data
+  filter(date >= as.POSIXct("2019-01-01")) %>% # Filter data again after reshaping
+  summarise(across(-1, ~ sum(is.na(.x)))) %>% # Summarize NA values
+  pivot_longer(everything(), names_to = "ISIN", values_to = "na_count") %>% # Reshape data
+  filter(na_count > 200) %>% # Filter ISINs with more than 200 NA values
+  pull(ISIN) # Extract ISINs
+
+# Removing missing data funds from thematic ISIN vector
+isin_vector_thematic_ind <- isin_vector_thematic[!isin_vector_thematic %in% missing_data_funds]
+esg_thematic <-  estimate_mrs_models_parallel(data_full, isin_vector_thematic_ind, mode=1)
+```
+
+```{r list_ind_mrs_themed, echo=FALSE}
+transition_probs_test_thematic <- esg_thematic$transition_probs_df  %>%
+  group_by(ISIN) %>%
+  summarize(RCM = 100 * mean((State1_Prob * State2_Prob ))) %>% 
+  arrange(RCM) %>% left_join(list_all_green_funds %>% 
+                               dplyr::select(ISIN, Name, Theme) %>% 
+                               distinct())
+
+low_rcm_esg_theme <- transition_probs_test_thematic %>% filter(RCM <= 36)
+list_themed_mrs <- list_all_green_funds %>% filter(ISIN %in% low_rcm_esg_theme$ISIN) %>% dplyr::select( Name, Net_Total_Assets, Lunch_Date, Theme) %>% unique() %>%  mutate(Net_Total_Assets = scales::dollar(Net_Total_Assets)) %>%  kable( digits = 3, caption = "List of Selected Theme ESG ETFs") %>% 
+  kable_classic("striped", full_width = F)
+```
+
+#### Coefficients First Step:
+
+```{r first_reg_mrs_themed, echo = FALSE}
+options(scipen = 999)
+esg_theme_regime_1 <- esg_thematic$regime1_df %>% filter(ISIN %in% low_rcm_esg_theme$ISIN) %>%
+  pivot_wider(names_from = Coefficient, values_from = c(Estimate, "Std. Error", "t value", "Pr(>|t|)"), 
+              names_sep = "_") %>%
+  arrange(ISIN)%>% drop_na() 
+esg_theme_regime_1$State <- "S1" 
+
+
+esg_theme_regime_2 <- esg_thematic$regime2_df  %>% filter(ISIN %in% low_rcm_esg_theme$ISIN)  %>%
+  pivot_wider(names_from = Coefficient, values_from = c(Estimate, "Std. Error", "t value", "Pr(>|t|)"), 
+              names_sep = "_") %>%
+  arrange(ISIN) %>% drop_na() 
+esg_theme_regime_2$State <- "S2" 
+
+
+#Estimated coefficients.
+estimates_mrs1_theme <- esg_theme_regime_1 %>% left_join(list_all_green_funds %>% 
+                               dplyr::select(ISIN, Name, Theme) %>% 
+                               distinct()) %>% 
+  mutate( Constant = paste0( `Estimate_(Intercept)`, ifelse(`Pr(>|t|)_(Intercept)` < 0.01, "***",
+                                                            ifelse(`Pr(>|t|)_(Intercept)` < 0.05, "**",
+                                                                   ifelse(`Pr(>|t|)_(Intercept)` <  0.1, "*", "")))), 
+          `AR(1)`= paste0(`Estimate_lag_returns`, ifelse(`Pr(>|t|)_lag_returns` < 0.01, "***",
+                                                         ifelse(`Pr(>|t|)_lag_returns` < 0.05, "**",
+                                                                ifelse(`Pr(>|t|)_lag_returns` <  0.1, "*", "")))), 
+          `VIX_shocks`= paste0(`Estimate_lag_delta_VIX`, ifelse(`Pr(>|t|)_lag_delta_VIX` < 0.01, "***",
+                                                            ifelse(`Pr(>|t|)_lag_delta_VIX` < 0.05, "**",
+                                                                   ifelse(`Pr(>|t|)_lag_delta_VIX` <  0.1, "*", ""))))) %>%
+  dplyr::select(Name,State, Constant,`AR(1)`,VIX_shocks, sd, chi_squared)
+
+estimates_mrs2_theme <- esg_theme_regime_2 %>%   left_join(list_all_green_funds %>% 
+                               dplyr::select(ISIN, Name, Theme) %>% 
+                               distinct()) %>% 
+  mutate( Constant = paste0( `Estimate_(Intercept)`, ifelse(`Pr(>|t|)_(Intercept)` < 0.01, "***",
+                                                            ifelse(`Pr(>|t|)_(Intercept)` < 0.05, "**",
+                                                                   ifelse(`Pr(>|t|)_(Intercept)` <  0.1, "*", "")))), 
+          `AR(1)`= paste0(`Estimate_lag_returns`, ifelse(`Pr(>|t|)_lag_returns` < 0.01, "***",
+                                                         ifelse(`Pr(>|t|)_lag_returns` < 0.05, "**",
+                                                                ifelse(`Pr(>|t|)_lag_returns` <  0.1, "*", "")))), 
+          `VIX_shocks`= paste0(`Estimate_lag_delta_VIX`, ifelse(`Pr(>|t|)_lag_delta_VIX` < 0.01, "***",
+                                                            ifelse(`Pr(>|t|)_lag_delta_VIX` < 0.05, "**",
+                                                                   ifelse(`Pr(>|t|)_lag_delta_VIX` <  0.1, "*", ""))))) %>%
+  dplyr::select(Name,State, Constant,`AR(1)`,VIX_shocks,sd,  chi_squared)
+
+estimates_mrs_theme <- rbind(estimates_mrs1_theme, estimates_mrs2_theme) %>% arrange(Name) 
+
+tran_expect_dur_theme <- esg_thematic$transition_matrix_df%>% filter(ISIN %in% low_rcm_esg_theme$ISIN) %>% left_join(low_rcm_esg_theme %>%  dplyr::select(ISIN, Name, RCM))  %>% dplyr::select(Name, P11, P12, P21, P22, DU1, DU2, RCM ) %>% distinct() %>% arrange(Name) 
+
+
+theme_individual_state_models_a <- kable(estimates_mrs_theme,digits = 3, caption = "Table 11. Estimates of MRS approach for Selected Individual Themed ESG ETFs.", bottomrule=NULL)%>%
+  add_header_above(c("Panel A: Estimated coefficients." = 1, " " =6), align="left") %>% kableExtra::collapse_rows(columns = c(1,7))  %>% 
+  kable_classic("striped", full_width = TRUE)
+
+theme_individual_state_models_b <- kable(tran_expect_dur_theme,digits = 2)%>%
+  add_header_above(c("Panel B: Transition probabilities and expected durations." = 1, " " =7), align="left") %>% 
+  kable_classic("striped", full_width = TRUE) %>% 
+   kableExtra::add_footnote(label = c("Note: This table displays the estimates of MSR model provided in equations X. ***, **, and * represent significance at the 1%, 5%, and 10% levels, respectively."), notation = "none" )
+theme_individual_state_models_b
+```

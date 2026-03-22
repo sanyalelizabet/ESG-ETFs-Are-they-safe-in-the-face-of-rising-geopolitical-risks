@@ -1,0 +1,1457 @@
+---
+title: "Master Thesis"
+author: "Elizabet Sanyal"
+date: "2024-02-12"
+output:
+  html_document: default
+  word_document: default
+editor_options:
+  markdown:
+    wrap: 72
+always_allow_html: true
+---
+
+```{r setup, include=FALSE, echo=FALSE}
+knitr::opts_chunk$set(echo = TRUE,message=FALSE, warning=FALSE)
+options(knitr.table.format = "html")
+```
+
+```{r, message=FALSE, warning=FALSE, echo=FALSE}
+# Set the locale to English
+Sys.setlocale("LC_TIME", "en_US.UTF-8")
+
+packages <- c("tidyverse", "readr", "MSwM", "MASS", "foreach", "doParallel",
+              "broom", "zoo", "parallel", "dplyr", "readxl", "slider", "sandwich",
+              "RColorBrewer", "viridis", "ggpattern", "tidyquant", "lubridate", "lmtest", 
+              "kableExtra", "huxtable", "EnvStats","timetk", "PerformanceAnalytics", "scales","patchwork", "plm", "stringr")
+
+# Function to check if each package is installed and load it, install if not
+for (pkg in packages) {
+  if (!require(pkg, character.only = TRUE)) {
+    install.packages(pkg)
+    library(pkg, character.only = TRUE)
+  }
+}
+source("model_estimation_functions.R")
+source("plot_functions.R")
+#source("data_preprocessing.R")
+```
+
+## Data Sources
+
+Plot for demostration the GPR index in data section.
+```{r smoothing_GPR, echo=FALSE}
+load("GPR_daily.Rdata")
+load("esg_mwd.Rdata")
+load("data.Rdata")
+load("data_monthly.Rdata")
+load("data_monthly_price.Rdata")
+load("list_all_green_funds.Rdata")
+
+GPR_daily$index <- seq_along(GPR_daily$GPR) 
+smoothed <- c(NA, loess(GPR ~ index, data = GPR_daily, span = 0.005)$fitted)
+GPR_daily$GPR_smoothed <- smoothed
+GPR_daily$index <- seq_along(GPR_daily$GPR)
+smoothed_threat <- c( loess(GPR_threat ~ index, data = GPR_daily, span = 0.005)$fitted)
+GPR_daily$GPR_threat_smoothed <- smoothed_threat
+GPR_daily <- GPR_daily %>% filter(Date > "2016-01-01")
+GPR_daily %>%  filter(GPR_threat > 180)
+
+```
+
+```{r plot_GPR, message=FALSE, warning=FALSE, echo=FALSE, dpi=600, fig.cap="GPR Index"}
+ggplot(GPR_daily, aes(x = Date, y = GPR_threat_smoothed))+
+  geom_line(aes(x = Date, y = GPR_threat), color = "darkblue", alpha=0.4 )+ ylim(0, 300)  +
+  geom_line(color = "darkblue") +
+  labs(title = " ", x = "Date", y = "GPR") + theme_minimal()
+
+```
+
+## Funds Selection
+
+```{r fund_selection_all, warning=FALSE, message=FALSE, echo=FALSE}
+
+launch_date <- "2022-01-01"
+aum <- 100000000
+
+#Selection according to criteria:
+esg_etfs_list <- list_all_green_funds %>%  
+  filter(ESG_Integration == "ESG screening"  &  Net_Total_Assets > aum &  
+           (Currency == "USD")&
+      Region == "Global" & Lunch_Date < launch_date & 
+           !grepl("HUSD|HEUR|Dist", Name)) %>% 
+  dplyr::select(ISIN) %>% pull() 
+
+#Adding Benchmark
+isin_selection_esg_screen <- unique( c("IE00B4L5Y983","IE00B60SX394", "IE00B4X9L533", esg_etfs_list))
+	
+
+#Excluding similar funds
+isin_selection_esg_screen <- isin_selection_esg_screen[!isin_selection_esg_screen %in% c("LU1602144492", "LU1291108642")]
+
+#Selection of the thematic funds:
+themes_selected <- c("alternative energy", "funds concept of sdgs", "future mobility", "green revenues", "water", "it")
+
+thematic_etfs_list <- list_all_green_funds %>%   filter(
+    ESG_Integration == "thematic" &    Net_Total_Assets > aum& 
+       (Currency == "USD")&
+    Region == "Global" &
+    Lunch_Date < launch_date &
+           !grepl("HUSD|HEUR|Dist", Name)
+  )%>% group_by(Theme) %>% 
+   dplyr::select(ISIN) %>% pull() 
+
+
+thematic_etfs_ind <- list_all_green_funds %>%   filter(
+    ESG_Integration == "thematic" &    Net_Total_Assets > aum& 
+          Region == "Global" &
+    Lunch_Date < launch_date &
+           !grepl("HUSD|HEUR|Dist", Name)
+  )%>% group_by(Theme) %>% 
+   dplyr::select(ISIN) %>% pull() 
+
+#Adding Benchmark MSCI World
+isin_vector_thematic <- unique(c("IE00B4L5Y983","IE00B60SX394", "IE00B4X9L533", thematic_etfs_list))
+
+```
+
+```{r missing_data, echo=FALSE}
+# Filtering out missing data funds
+missing_data_funds <- data %>%
+  ungroup() %>%
+  filter(ISIN %in% unique(c(isin_vector_thematic, esg_etfs_list))) %>% # Filter relevant ISINs
+  dplyr::select(ISIN, date, returns) %>%
+  distinct(date, ISIN, .keep_all = TRUE) %>% # Remove duplicate entries
+  pivot_wider(names_from = ISIN, values_from = returns) %>% # Reshape data
+  filter(date >= as.POSIXct("2020-01-01")) %>% # Filter data again after reshaping
+  summarise(across(-1, ~ sum(is.na(.x)))) %>% # Summarize NA values
+  pivot_longer(everything(), names_to = "ISIN", values_to = "na_count") %>% # Reshape data
+  filter(na_count > 1000) %>% # Filter ISINs with more than 500 NA values
+  pull(ISIN) # Extract ISINs
+
+# Removing missing data funds from thematic ISIN vector
+isin_vector_thematic <- isin_vector_thematic[!isin_vector_thematic %in% missing_data_funds]
+isin_vector_thematic <- isin_vector_thematic[!isin_vector_thematic %in% c("US46138G6237", "US45409B3217", "US92189F1710")]  # nav smaller threshold mistakenly selected
+# Removing missing data funds from ESG screened ISIN selection
+isin_selection_esg_screen <- isin_selection_esg_screen[!isin_selection_esg_screen %in% missing_data_funds]
+
+selected_funds_returns <- data %>%
+  left_join(list_all_green_funds %>%
+              dplyr::select(ISIN, ESG_Integration)) %>%
+  filter(ISIN %in% c(isin_vector_thematic, isin_selection_esg_screen))
+
+n_observations <- nrow(selected_funds_returns)
+
+```
+
+
+
+```{r list_ESG_Integration_Funds, caption = "Annex 2 List of All Broad ESG ETFs Funds Analysed"}
+list_ESG_Integration_Funds_full<-list_all_green_funds %>%
+  filter(ISIN %in% isin_selection_esg_screen)  %>% # Filter green funds based on ESG screened ISIN selection
+  dplyr::select(Name, Net_Total_Assets, Lunch_Date, Benchmark_Name) %>% # Select specific columns
+  mutate(Net_Total_Assets = scales::dollar(Net_Total_Assets))%>% 
+  unique()  %>% # Format Net_Total_Assets as dollars
+  kable(digits = 3, caption = "Annex 1") %>% # Render as a table with 3 decimal digits and an empty caption
+  kable_classic("striped", full_width = F) # Apply classic striped styling with fixed width
+list_ESG_Integration_Funds_full
+```
+
+```{r list_thematic_ESG_Funds, echo=FALSE}
+list_thematic_ESG_Funds_full <- list_all_green_funds %>%
+  filter(ISIN %in% isin_vector_thematic) %>% # Filter green funds based on thematic ISIN selection
+  dplyr::select(Name, Net_Total_Assets, Lunch_Date, Benchmark_Name) %>% # Select specific columns #Objective
+  mutate(Net_Total_Assets = scales::dollar(Net_Total_Assets)) %>% # Format Net_Total_Assets as dollars
+  distinct() %>% # Keep only distinct rows
+  kable(digits = 3, caption = "") %>% # Render as a table with 3 decimal digits and an empty caption
+  kable_classic("striped", full_width = F) # Apply classic striped styling with fixed width
+
+```
+
+## Results
+
+### Portfolios Analysis Performance
+
+### Returns Analysis
+
+```{r returns_statistics_table, message=FALSE, warning=FALSE, echo=FALSE}
+# Calculate daily portfolio returns
+portfolio_return_daily <- data %>%
+  left_join(list_all_green_funds %>%
+              dplyr::select(ISIN, ESG_Integration)) %>%
+  filter(ISIN %in% c(isin_vector_thematic, isin_selection_esg_screen)) %>% 
+  group_by(date, ESG_Integration) %>%
+  summarize(portfolio_return = mean(returns, na.rm = TRUE)) %>% drop_na() %>%
+  pivot_wider(names_from = ESG_Integration,
+              values_from = portfolio_return) %>%
+  mutate(diff_theme = thematic - None,
+         diff_esg_broad = `ESG screening` - None) 
+
+# Rename columns of daily portfolio return data frame
+colnames(portfolio_return_daily) <- c("date", "MSCI_World", "Thematic_ESG_ETFs", 
+                                      "Broad_ESG_ETFs", "Difference_Portfolio_Thematic_ESG_ETFs", 
+                                      "Difference_Portfolio_Broad_ESG_ETFs")
+
+
+
+# Rename columns of daily portfolio return data frame
+colnames(portfolio_return_daily) <- c("date", "MSCI_World", "Thematic_ESG_ETFs", 
+                                      "Broad_ESG_ETFs", "Difference_Portfolio_Thematic_ESG_ETFs", 
+                                      "Difference_Portfolio_Broad_ESG_ETFs")
+
+
+# Calculate statistics for daily portfolio returns
+statistics_daily <- data.frame(
+  n_ETFs = c(3, length(isin_vector_thematic), length(isin_selection_esg_screen), "-", "-"),
+  min = apply(portfolio_return_daily[, -1], 2, min, na.rm = TRUE) * 100,
+  max = apply(portfolio_return_daily[, -1], 2, max, na.rm = TRUE) * 100,
+  mean = apply(portfolio_return_daily[, -1], 2, mean, na.rm = TRUE) * 100,
+  median = apply(portfolio_return_daily[, -1], 2, median, na.rm = TRUE) * 100,
+  sd = apply(portfolio_return_daily[, -1], 2, sd, na.rm = TRUE) * 100,
+  kurtosis = apply(portfolio_return_daily[, -1], 2, function(x) e1071::kurtosis(x, na.rm = TRUE)),
+  skewness = apply(portfolio_return_daily[, -1], 2, function(x) e1071::skewness(x, na.rm = TRUE))
+)
+statistics_daily %>% 
+kable(digits = 2, caption = "Table 5. Portfolio Returns.") %>%  kable_classic("striped", full_width = F) 
+```
+
+#### Rolling Regression Estimation Carhart Four Factor Model
+
+```{r rolling_cahhart_alpha_daily, echo=FALSE}
+# This code calculates rolling alphas for windows of different size for each portfolio using a regression function.
+window_sizes <- c(90, 120, 180)
+
+transformed_data <- portfolio_return_daily %>%
+  left_join(
+    data %>%
+      ungroup() %>%
+      dplyr::select(date, RF) %>%
+      unique()
+  ) %>%
+  # Exclude risk-free rate from independent variables
+  mutate(across(c("MSCI_World", "Thematic_ESG_ETFs", "Broad_ESG_ETFs"), ~ . - RF)) %>%
+  dplyr::select(-RF) %>%
+  drop_na() %>%
+  pivot_longer(-date, names_to = "Portfolio", values_to = "returns") %>%
+  group_by(Portfolio) %>%
+  ungroup() %>%
+  left_join(
+    data %>%
+      ungroup() %>%
+      dplyr::select(date, RF, Mkt.RF, SMB, HML, WML) %>%
+      distinct()
+  )
+
+regr_fun <- function(data) {
+  # Perform linear regression and return the coefficient of the intercept
+  coef(lm(returns ~ Mkt.RF + HML + SMB + WML, data = data, na.action = "na.exclude"))[1]
+}
+
+
+transformed_data <- transformed_data %>% group_by(Portfolio ) %>% arrange(date) %>% drop_na() %>% 
+         tq_mutate(mutate_fun = rollapply,
+                   width      = window_sizes[1],
+                   FUN        = regr_fun,
+                   by.column  = FALSE,
+                   col_rename = c("alpha")) %>% drop_na() %>%
+  mutate(cumsum = cumsum(returns), cum_sum_alpha = cumsum(replace_na(alpha, 0))) 
+
+transformed_data_windows <- transformed_data %>% group_by(Portfolio ) %>% arrange(date) %>% drop_na() %>% 
+         tq_mutate(mutate_fun = rollapply,
+                   width      = window_sizes[2],
+                   FUN        = regr_fun,
+                   by.column  = FALSE,
+                   col_rename = c("alpha_120")) %>% 
+
+           tq_mutate(mutate_fun = rollapply,
+                   width      = window_sizes[3],
+                   FUN        = regr_fun,
+                   by.column  = FALSE,
+                   col_rename = c("alpha_180"))  %>% drop_na()
+
+```
+
+
+
+```{r esg_cumulative_performance_plot, echo=FALSE, dpi=600, fig.cap="Cumulative Performance of ESG ETFs Portfolios"}
+lux_palette <- c( "#457B9D", "#f0ff19", "#A8DADC","#E63946", "#1D3557")
+transformed_data$date <- as.Date(transformed_data$date)
+# Cumulative Returns Plot
+cum_ret_plot <- ggplot(transformed_data, aes(x = date, y = cumsum, color = Portfolio)) +
+  geom_hline(yintercept = 0, size = 0.2, color = "grey30") +
+  geom_line(size = 0.4) +
+  labs(x = "Date", y = "Cumulative Return", title = "Cumulative Returns") +
+  theme_minimal(base_size = 6) +
+  theme(legend.text = element_text(size = 6), legend.position = "none") +
+  scale_color_manual(values = lux_palette)  # Apply the color palette
+
+# Full Period Cumulative Excess Returns Plot
+full_alpha_roll <- ggplot(transformed_data, aes(x = date, y = cum_sum_alpha, color = Portfolio)) +
+  geom_hline(yintercept = 0, size = 0.2, color = "grey30") +
+  geom_line(size = 0.5) +
+  labs(x = "Date", y = "Cumulative Return", title = "Full Period Cumulative Excess Returns") +
+  scale_x_date(limits = as.Date(c("2016-03-26", "2024-01-01"))) +
+  theme_minimal(base_size = 6) +
+  theme(legend.position = "none") +
+  scale_color_manual(values = lux_palette) 
+
+# Half Period Cumulative Excess Returns Plot
+half_alpha_roll <- transformed_data %>%
+  filter(date > "2019-01-01") %>%
+  mutate(cum_sum_alpha = cumsum(replace_na(alpha, 0))) %>%
+  ggplot(aes(x = date, y = cum_sum_alpha, color = Portfolio)) +
+  geom_hline(yintercept = 0, size = 0.2, color = "grey30") +
+  geom_line(size = 0.5) +
+  labs(x = "Date", y = "Cumulative Return", title = "Half Period Cumulative Excess Returns") +
+  theme_minimal(base_size = 6) +
+  theme(legend.position = "none") +
+  scale_x_date(limits = as.Date(c("2016-03-26", "2024-01-01"))) +
+  scale_color_manual(values = lux_palette) 
+
+# Last 2 Years Cumulative Excess Returns Plot
+last_years_alpha_roll <- transformed_data %>%
+  filter(date > "2022-01-01") %>%
+  mutate(cum_sum_alpha2 = cumsum(replace_na(alpha, 0))) %>%
+  ggplot(aes(x = date, y = cum_sum_alpha2, color = Portfolio)) +
+  geom_hline(yintercept = 0, size = 0.2, color = "grey30") +
+  geom_line(size = 0.5) +
+  labs(x = "Date", y = "Cumulative Return", title = "Last 2 Years Cumulative Excess Returns") +
+  theme_minimal(base_size = 6) +
+  theme(legend.position = "none") +
+  scale_x_date(limits = as.Date(c("2016-03-26", "2024-01-01"))) +
+  scale_color_manual(values = lux_palette)  # Apply the color palette
+
+# Combine plots vertically
+combined_plots <- full_alpha_roll / half_alpha_roll / last_years_alpha_roll
+
+cum_ret_plot + combined_plots + plot_layout(ncol = 2)
+```
+
+
+```{r sample_alpha, echo=FALSE}
+# For daily portfolio returns
+alpha_reg_df_daily <- portfolio_return_daily %>%
+  left_join(data %>% 
+              ungroup() %>% 
+              dplyr::select(date, RF, Mkt.RF, SMB, HML, WML) %>% 
+              unique()) %>%
+  # Substract risk-free rate from depende variables
+  mutate(across(c("MSCI_World", "Thematic_ESG_ETFs", "Broad_ESG_ETFs"), ~.-RF)) %>%
+  drop_na()
+
+# Define dependent variables
+dependent_var <- c("MSCI_World", "Thematic_ESG_ETFs", "Broad_ESG_ETFs", "Difference_Portfolio_Thematic_ESG_ETFs", "Difference_Portfolio_Broad_ESG_ETFs")
+
+# Generate lm formulas for each dependent variable
+lm_formulas <- lapply(dependent_var, function(dv) {
+  as.formula(paste(dv, "Mkt.RF + SMB + HML + WML ", sep = " ~ "))
+})
+
+# Perform linear regression for each formula
+lm_output_full <- list()
+lm_output_first_half <- list()
+lm_output_second_half <- list()
+lm_output_second_last_years <- list()
+
+for (i in seq_along(lm_formulas)) {
+  lm_output_full[[i]] <- lm(lm_formulas[[i]], data = alpha_reg_df_daily)
+  lm_output_first_half[[i]] <- lm(lm_formulas[[i]], data = alpha_reg_df_daily[floor(1:(nrow(alpha_reg_df_daily)/2)),])
+  lm_output_second_half[[i]] <- lm(lm_formulas[[i]], data = alpha_reg_df_daily[floor((nrow(alpha_reg_df_daily)/2)):nrow(alpha_reg_df_daily),])
+  lm_output_second_last_years[[i]] <- lm(lm_formulas[[i]], data = alpha_reg_df_daily[(nrow(alpha_reg_df_daily)-252*2):nrow(alpha_reg_df_daily),])
+}
+
+# Set names for the output lists
+names(lm_output_full) <- dependent_var
+names(lm_output_first_half) <- dependent_var
+names(lm_output_second_half) <- dependent_var
+names(lm_output_second_last_years) <- dependent_var
+
+# Extract alphas and t-values for lm_output_full
+combined_values_full <- extract_and_combine(lm_output_full, dependent_var)
+# Extract alphas and t-values for lm_output_second_half
+combined_values_half_first <- extract_and_combine(lm_output_first_half, dependent_var)
+# Extract alphas and t-values for lm_output_second_half
+combined_values_half <- extract_and_combine(lm_output_second_half, dependent_var)
+
+# Extract alphas and t-values for lm_output_second_last_years
+combined_values_two_year <- extract_and_combine(lm_output_second_last_years, dependent_var)
+# Create a data frame to store alphas, t-values, and dependent variables
+alpha_df <- data.frame(Portfolio = dependent_var,
+                       Full_Period = combined_values_full,
+                       First_Half = combined_values_half_first,
+                       Second_Half = combined_values_half,
+                       Last_Two_Years = combined_values_two_year
+                       )
+# Display the data frame
+alpha_df %>%  kable(digits = 2, caption = "Table 6. Performance of ESG ETFs Portfolios.") %>% 
+  kable_classic("striped", full_width = F)
+
+```
+
+```{r in_text_values, echo=FALSE}
+carhart_alphas_full <- extract_alphas_pvalues(lm_output_full)
+carhart_alphas_full_annulized <- round(carhart_alphas_full$alphas*252*100,2) 
+carhart_alphas_first <- extract_alphas_pvalues(lm_output_first_half)
+carhart_alphas_first_annulized <- round(carhart_alphas_first$alphas*252*100,2)
+carhart_alphas_second <- extract_alphas_pvalues(lm_output_second_half)
+carhart_alphas_second_annulized <- round(carhart_alphas_second$alphas*252*100,2)
+carhart_alphas_last_two <- extract_alphas_pvalues(lm_output_second_last_years)
+carhart_alphas_last_two_annulized <- round(carhart_alphas_last_two$alphas*252*100,2)
+
+```
+
+
+
+```{r alphas_table, echo=FALSE}
+# Generate Huxtable regression tables
+
+# Define a function that applies coeftest with NeweyWest
+nw_model <- function(model) {
+  coeftest(model, vcov = NeweyWest(model, prewhite = FALSE))
+}
+
+# Apply this function to each model in the list
+lm_robust_nw <- lapply(lm_output_full, nw_model)
+
+huxreg(lm_robust_nw, error_format = "({statistic})", statistics = c(R2 = "r.squared"), stars = c(`*` = 0.1, `**` = 0.05, `***` = 0.01)) %>% 
+  set_caption("Table 7. Factor loadings for ESG ETFs versus benchmark. This table reports the four/factor model coefficient estimates for the ESG ETFs portfolios, MSCI World, and the difference portfolio that tracks a long over full period")
+
+
+```
+
+#### Bansal et al. (2020) Methodology with GPR
+
+```{r bansal_regressions, echo=FALSE}
+gpr_index_d <- "GPR_threat"
+gpr_index_m <- "GPRT"
+GPR_threshold <- 100
+
+bansal_gpr <- transformed_data %>% 
+  dplyr::select(Portfolio, date, alpha) %>% 
+  pivot_wider(names_from =Portfolio, values_from = alpha ) %>% 
+  left_join(GPR_daily %>% 
+              dplyr::select(Date, GPR=gpr_index_d)%>% arrange(Date) %>%
+  mutate(MA_GPR_12m = rollmean(GPR, window_sizes[1], na.pad = TRUE, align = "right")) %>% mutate( GPR = ifelse(MA_GPR_12m>=GPR_threshold, 1, 0)),
+            by=c("date"="Date")
+            ) %>% drop_na() 
+bansal_gpr_120 <- transformed_data_windows %>% 
+  dplyr::select(Portfolio, date, alpha_120) %>% 
+  pivot_wider(names_from =Portfolio, values_from = alpha_120 ) %>% 
+  left_join(GPR_daily %>% 
+              dplyr::select(Date, GPR=gpr_index_d)%>% arrange(Date) %>%
+  mutate(MA_GPR_18m = rollmean(GPR, window_sizes[2], na.pad = TRUE, align = "right")) %>% mutate( GPR = ifelse(MA_GPR_18m>=GPR_threshold, 1, 0)),
+            by=c("date"="Date")
+            ) %>% drop_na() 
+bansal_gpr_180 <- transformed_data_windows %>% 
+  dplyr::select(Portfolio, date, alpha_180) %>% 
+  pivot_wider(names_from =Portfolio, values_from = alpha_180 ) %>% 
+left_join(GPR_daily %>% 
+              dplyr::select(Date, GPR=gpr_index_d)%>% arrange(Date) %>%
+  mutate(MA_GPR_24m = rollmean(GPR, window_sizes[3], na.pad = TRUE, align = "right")) %>% mutate( GPR = ifelse(MA_GPR_24m>=GPR_threshold, 1, 0)),
+            by=c("date"="Date")
+            ) %>% drop_na() 
+# Generate lm formulas for each dependent variable
+lm_gpr_ind <- lapply(dependent_var, function(dv) {
+  as.formula(paste(dv, "GPR", sep = " ~ "))
+})
+
+# Perform linear regression for each formula
+bansal_gpr_output_full <- list()
+bansal_gpr_output_full_120 <- list()
+bansal_gpr_output_full_180 <- list()
+for (i in seq_along(lm_gpr_ind)) {
+  bansal_gpr_output_full[[i]] <- lm(lm_gpr_ind[[i]], data = bansal_gpr)
+  bansal_gpr_output_full_120[[i]] <- lm(lm_gpr_ind[[i]], data = bansal_gpr_120)
+  bansal_gpr_output_full_180[[i]] <- lm(lm_gpr_ind[[i]], data = bansal_gpr_180)
+}
+# Set names for the output lists
+names(bansal_gpr_output_full) <- dependent_var
+names(bansal_gpr_output_full_120) <- dependent_var
+names(bansal_gpr_output_full_180) <- dependent_var
+
+# Extract alphas and t-values for lm_output_full
+bansal_full_alpha <- extract_and_combine(bansal_gpr_output_full_120, dependent_var,coef=1)
+
+# Create a data frame to store alphas, t-values, and dependent variables
+bansal_alpha_df <- data.frame(Portfolio = dependent_var,
+                       Full_Period = bansal_full_alpha
+                       )
+
+bansal_full <- extract_and_combine_bad_times(bansal_gpr_output_full_120, dependent_var)
+
+# Create a data frame to store alphas, t-values, and dependent variables
+bansal_alpha_df_bad <- data.frame(Portfolio = dependent_var,
+                       Full_Period = bansal_full
+                       )
+
+# Display the data frame
+bansal_good_bad_table <- cbind(bansal_alpha_df, bansal_alpha_df_bad %>%  dplyr::select(Full_Period))
+colnames(bansal_good_bad_table) <- c("Portfolio", "GPR Low", "GPR High")
+
+gpr_low_alphas_120 <- extract_alphas_pvalues(bansal_gpr_output_full_120)
+gpr_high_alphas_120 <- extract_alphas_pvalues(bansal_gpr_output_full_120, coef = 2)
+gpr_low_alphas_120_annulized <- round(gpr_low_alphas_120$alphas*252*100,2) 
+gpr_high_alphas_120_annulized <- gpr_low_alphas_120$alphas + gpr_high_alphas_120$alphas
+gpr_high_alphas_120_annulized <-round(gpr_high_alphas_120_annulized*252*100,2)
+
+bansal_good_bad_table %>%  kable(digits = 2, caption = "Table 8. The mean of monthly  four-factor alphas for the bad times .") %>% 
+   kable_classic("striped", full_width = F) 
+```
+
+```{r GPR_high_alpha, echo=FALSE}
+bansal_full_beta <- extract_and_combine(bansal_gpr_output_full, dependent_var,coef=2)
+bansal_full_beta_120 <- extract_and_combine(bansal_gpr_output_full_120, dependent_var,coef=2)
+bansal_full_beta_180 <- extract_and_combine(bansal_gpr_output_full_180, dependent_var,coef=2)
+
+bansal_beta_df <- data.frame(Portfolio = dependent_var,
+                       days_90 = bansal_full_beta,
+                       days_120 = bansal_full_beta_120,
+                       days_180 = bansal_full_beta_180
+                       
+                       )
+
+bansal_beta_df %>%  kable(digits = 2, caption = "Table 9. The incremental alpha for the High GPR Index indicator variable. GPR")%>% 
+  kable_classic("striped", full_width = F) 
+```
+
+
+### Fund Flows Analysis
+
+```{r regressions_flows, echo=FALSE}
+
+fund_flows<- read_delim("Data/total_net_assets.csv", 
+                         delim = ";", escape_double = FALSE, trim_ws = TRUE)
+fund_flows$date <- as.Date(fund_flows$date, format = "%d.%m.%Y") 
+
+fund_flows_data <- fund_flows %>%
+  mutate(date = ceiling_date(date, unit = "month") - days(1)) %>%
+  left_join(data_monthly %>%
+              dplyr::select(date, ISIN, returns = returns, GPR=gpr_index_m) %>%
+              mutate(date = ceiling_date(date, unit = "month") - days(1)),
+            by = c("ISIN", "date")) %>%
+  left_join( data_monthly_price)  %>%
+   group_by(ISIN) %>%
+   arrange(ISIN, 'date') %>%
+    mutate(
+    returns_lagged = dplyr::lag(returns,1), # total return
+    past_perf = rollapply(returns_lagged, 4, mean, partial = TRUE, align = "right"),
+    lag_tna = dplyr::lag(TNA),
+    tna_ret = lag_tna * (1 + returns_price), 
+    tna_change_abs =  (TNA - tna_ret), #closing TNA today - (closing TNA yesterday and its performance over the day )
+    tna_change = tna_change_abs / lag_tna,
+  )  %>% ungroup() %>%  
+  left_join(list_all_green_funds %>% 
+              dplyr::select(ISIN, ESG_Integration, Lunch_Date)) %>% 
+  filter(ISIN %in% c(isin_vector_thematic, isin_selection_esg_screen)) %>%
+ mutate(
+    size = log(TNA),
+    thematic = ifelse(ESG_Integration == "thematic", 1, 0),
+    ESG_broad = ifelse(ESG_Integration == "ESG screening", 1, 0),
+    conventional = ifelse(ESG_Integration == "None", 1, 0),
+    ESG_Integration = case_when(
+      ESG_Integration == "ESG screening" ~ "ESG",
+      TRUE ~ ESG_Integration
+    )
+
+  ) %>% unique()
+
+flow_pf <- fund_flows_data %>% 
+  ungroup() %>%  
+  group_by(date, ESG_Integration) %>%
+  summarize(past_perf = mean(past_perf, na.rm = TRUE), 
+            GPR=mean(GPR, na.rm = TRUE), 
+            sum_abs= sum(tna_change_abs, na.rm = TRUE), 
+            sum_tna_lag = sum(lag_tna, na.rm = TRUE), 
+            size=log(mean(TNA))) %>% 
+  mutate(pf_tna_change = sum_abs/sum_tna_lag) %>% 
+  drop_na()  %>% group_by(ESG_Integration)  
+
+```
+
+```{r flow_pf_pfff, echo=FALSE, include=FALSE}
+flow_pf <- flow_pf %>% ungroup()  %>% arrange(ESG_Integration, date) %>% group_by(ESG_Integration) %>% mutate( cum_tna = cumsum(sum_abs ) )
+
+```
+
+
+
+```{r regressions_flows_output, echo=FALSE}
+
+ma <- 2
+
+flow_pf_thematic <- subset(flow_pf, ESG_Integration == "thematic" ) %>% 
+  mutate( lag_ret_neg = ifelse(past_perf<0,1,0), 
+          GPR= rollmean(GPR, ma, fill = NA, align = "right"),
+          gpr_indicator = ifelse(GPR > GPR_threshold, 1, 0),
+          flows_lag = dplyr::lag(pf_tna_change, 1),
+          pf_tna_change = rollmean(pf_tna_change, ma, fill = NA, align = "right"))
+
+flow_pf_esg <- subset(flow_pf, ESG_Integration == "ESG" ) %>% 
+  mutate( lag_ret_neg = ifelse(past_perf<0,1,0),
+          GPR= rollmean(GPR, ma, fill = NA, align = "right"),
+          gpr_indicator = ifelse(GPR > GPR_threshold, 1, 0), 
+          flows_lag = dplyr::lag(pf_tna_change, 1), 
+          pf_tna_change = rollmean(pf_tna_change, ma, fill = NA, align = "right")) 
+
+# Calculate quantiles for pf_tna_change
+quantiles <- quantile(flow_pf_esg$pf_tna_change, probs = c(0.25, 0.75), na.rm = TRUE)
+
+# Calculate the interquartile range (IQR)
+iqr <- quantiles[2] - quantiles[1]
+
+# Define upper and lower bounds
+upper_bound <- quantiles[2] + 1.5* iqr
+lower_bound <- quantiles[1] - 1.5 * iqr
+
+# Remove outliers
+flow_pf_esg <- flow_pf_esg %>%
+  filter(pf_tna_change >= lower_bound & pf_tna_change <= upper_bound)
+
+
+flow_pf_non_esg <- subset(flow_pf,  ESG_Integration == "None" ) %>% 
+  mutate( lag_ret_neg = ifelse(past_perf<0,1,0), 
+          GPR= rollmean(GPR, ma, fill = NA, align = "right"),
+          gpr_indicator = ifelse(GPR > GPR_threshold, 1, 0),
+          flows_lag = dplyr::lag(pf_tna_change, 1),
+          pf_tna_change = rollmean(pf_tna_change, ma, fill = NA, align = "right"))
+
+lm_model_esg <- lm(pf_tna_change ~ lag_ret_neg + gpr_indicator  + flows_lag    , data = flow_pf_esg)
+lm_model_themed <- lm(pf_tna_change ~  lag_ret_neg + gpr_indicator+ flows_lag , data = flow_pf_thematic)
+lm_model_conv <- lm(pf_tna_change ~ lag_ret_neg + gpr_indicator+flows_lag , data = flow_pf_non_esg)
+
+fund_flows_reg <- list("ESG_Broad" = lm_model_esg, "ESG_Thematic" =lm_model_themed, "MSCI World" = lm_model_conv )
+
+```
+```{r}
+norm_res_flow <- lapply(fund_flows_reg, function(model) {
+  # Perform Shapiro-Wilk test on residuals
+  test_result <- shapiro.test(resid(model))
+  # Return only the p-value
+  return(test_result$p.value)
+})
+
+
+lm_robust_nw_flow <- lapply(fund_flows_reg, nw_model)
+fund_flows_pf_reg <- huxreg(lm_robust_nw_flow, error_format = "({statistic})", statistics = c(R2 = "r.squared"), stars = c(`*` = 0.1, `**` = 0.05, `***` = 0.01))  %>% 
+  set_caption("Table 10. Fund Flows Regression")
+fund_flows_pf_reg
+```
+
+
+### Volatility Analysis: Two Stage Markow Regime Switching Model
+
+
+```{r MRS_estimatation, echo=FALSE, message=FALSE, warning=FALSE}
+pf_list <- c("MSCI_World", "Thematic_ESG_ETFs", "Broad_ESG_ETFs")
+portfolios_data <- portfolio_return_daily %>% 
+  ungroup() %>%  
+  pivot_longer(c(-date), names_to = "ISIN", values_to = "returns" )
+data <- ungroup(data)
+
+portfolios_data <- data %>% 
+  filter(ISIN == "IE00B4L5Y983") %>% 
+  dplyr::select(-ISIN, -returns) %>%  
+  left_join( portfolios_data )
+
+data_full <- bind_rows(data, portfolios_data)%>% filter(date>"2016-10-01") %>%
+  replace_na(list(delta_VIX = 0, delta_OVX = 0))
+ 
+esg_pfs <-  estimate_mrs_models_parallel(data_full ,pf_list , mode = 1)
+
+
+```
+
+#### First Step Regression:
+
+```{r mrs_state_models_table, echo = FALSE}
+options(scipen = 999)
+esg_pfs_regime_1 <- esg_pfs$regime1_df %>%
+  pivot_wider(names_from = Coefficient, values_from = c(Estimate, "Std. Error", "t value", "Pr(>|t|)"), 
+              names_sep = "_") %>%
+  arrange(ISIN)%>% drop_na() 
+esg_pfs_regime_1$State <- "S1" 
+
+
+esg_pfs_regime_2 <- esg_pfs$regime2_df    %>%
+  pivot_wider(names_from = Coefficient, values_from = c(Estimate, "Std. Error", "t value", "Pr(>|t|)"), 
+              names_sep = "_") %>%
+  arrange(ISIN) %>% drop_na() 
+esg_pfs_regime_2$State <- "S2" 
+
+
+#Estimated coefficients.
+estimates_mrs1_pf <- esg_pfs_regime_1 %>% mutate( Constant = paste0( `Estimate_(Intercept)`, ifelse(`Pr(>|t|)_(Intercept)` < 0.01, "***",                                                                        ifelse(`Pr(>|t|)_(Intercept)` < 0.05, "**",                                                                 ifelse(`Pr(>|t|)_(Intercept)` <  0.1, "*", "")))), `AR(1)`= paste0(`Estimate_lag_returns`, ifelse(`Pr(>|t|)_lag_returns` < 0.01, "***",                                                                        ifelse(`Pr(>|t|)_lag_returns` < 0.05, "**",                                                                 ifelse(`Pr(>|t|)_lag_returns` <  0.1, "*", "")))), `VIX_shocks`= paste0(`Estimate_lag_delta_VIX`, ifelse(`Pr(>|t|)_lag_delta_VIX` < 0.01, "***",                                                                        ifelse(`Pr(>|t|)_lag_delta_VIX` < 0.05, "**",                                                                 ifelse(`Pr(>|t|)_lag_delta_VIX` <  0.1, "*", ""))))) %>% dplyr::select(Portfolio=ISIN,State, Constant,`AR(1)`,VIX_shocks, sd, chi_squared)
+
+
+
+estimates_mrs2_pf <- esg_pfs_regime_2%>% mutate( Constant = paste0( `Estimate_(Intercept)`, ifelse(`Pr(>|t|)_(Intercept)` < 0.01, "***",                                                                        ifelse(`Pr(>|t|)_(Intercept)` < 0.05, "**",                                                                 ifelse(`Pr(>|t|)_(Intercept)` <  0.1, "*", "")))), `AR(1)`= paste0(`Estimate_lag_returns`, ifelse(`Pr(>|t|)_lag_returns` < 0.01, "***",                                                                        ifelse(`Pr(>|t|)_lag_returns` < 0.05, "**",                                                                 ifelse(`Pr(>|t|)_lag_returns` <  0.1, "*", "")))), `VIX_shocks`= paste0(`Estimate_lag_delta_VIX`, ifelse(`Pr(>|t|)_lag_delta_VIX` < 0.01, "***",                                                                        ifelse(`Pr(>|t|)_lag_delta_VIX` < 0.05, "**",                                                                 ifelse(`Pr(>|t|)_lag_delta_VIX` <  0.1, "*", ""))))) %>% dplyr::select(Portfolio=ISIN,State, Constant,`AR(1)`,VIX_shocks, sd, chi_squared)
+
+estimates_mrs_pf <- rbind(estimates_mrs1_pf, estimates_mrs2_pf) %>% arrange(Portfolio)
+#Transition probabilities and expected durations
+
+transition_probs_test_pf <- esg_pfs$transition_probs_df %>%
+  group_by(ISIN) %>%
+  summarize(RCM = 400 * mean((State1_Prob * State2_Prob))) 
+
+tran_expect_dur_pf <- esg_pfs$transition_matrix_df %>% left_join(transition_probs_test_pf)  %>% dplyr::select(Portfolio=ISIN, P11, P12, P21, P22, DU1, DU2, RCM ) %>% distinct()
+
+
+kable(estimates_mrs_pf,digits = 3, caption = "Table 11. Estimates of ESG ETFs Portfolios.", bottomrule=NULL)%>%
+  add_header_above(c("Panel A: Estimated coefficients." = 1, " " =6), align="left") %>%  kableExtra::collapse_rows(columns = c(1,7)) %>% 
+  kable_classic("striped", full_width = TRUE)
+
+kable(tran_expect_dur_pf,digits = 3, caption = "", bottomrule=NULL)%>%
+  add_header_above(c("Panel B: Transition probabilities and expected durations" = 1, " " =7), align="left") %>% kableExtra::collapse_rows(columns = c(1,7))  %>% 
+  kable_classic("striped", full_width = TRUE)
+```
+
+#### Regimes Plots
+
+```{r, dpi=600, echo=FALSE, fig.cap="Fig. 5. Filtered probabilities for remaining in low volatility regime for ESG ETFs Portfolios"}
+
+transition_probs_esg_pf <- esg_pfs$transition_probs_df %>% mutate(Name = ISIN)
+
+transition_probs_esg_pf$Name <- factor(transition_probs_esg_pf$Name, levels = c("Broad_ESG_ETFs","Thematic_ESG_ETFs", "MSCI_World" )) 
+flt_prob_pf <- plot_transition_probabilities(transition_probs_esg_pf, title = " ", ncols=1)
+flt_prob_pf +
+  scale_color_manual(values = c(lux_palette[1],lux_palette[5], lux_palette[4]) ) 
+```
+
+```{r squared_ret_plot, echo=FALSE, dpi=600, warning=FALSE, fig.cap="Fig. 6. Squared Returns and regimes for ESG ETFs Portfolios", echo=FALSE}
+
+portfolios_data <- portfolios_data %>% mutate( Name = ISIN, returns_sq = returns^2) %>% filter(ISIN %in% pf_list ) %>% filter(date > "2016-10-01")
+
+portfolios_data$Name <- factor(portfolios_data$Name, levels = c("Broad_ESG_ETFs","Thematic_ESG_ETFs", "MSCI_World" )) 
+common_ymin <- 0  # Replace with your desired minimum value
+  common_ymax <-quantile(portfolios_data$returns,0.995, na.rm=TRUE)^2
+  transition_probs <- transition_probs_esg_pf %>% 
+    mutate(Shade = ifelse(State1_Prob >= 0.5, TRUE, FALSE)) 
+  
+  shading_intervals <- transition_probs %>%
+    group_by(Name) %>%  
+    mutate(ShadeGroup = cumsum(dplyr::lag(Shade, default = FALSE) != Shade)) %>%
+    filter(Shade) %>%
+    group_by(ShadeGroup, add = TRUE) %>%
+    summarize(xmin = min(Date), xmax = max(Date), .groups = 'drop') 
+  
+  ggplot(portfolios_data, aes(x = date)) +
+    geom_rect(data = shading_intervals, inherit.aes = FALSE, 
+              aes(xmin = xmin, xmax = xmax, ymin = common_ymin, ymax = common_ymax), 
+              fill = "grey", alpha = 0.7) +
+    geom_line(aes(y = returns_sq, color = ISIN)) +
+    facet_wrap(~Name, scales = "free_y", ncol = 1) +
+    ylim(common_ymin, common_ymax) +
+    theme_minimal() +
+    labs(title = " ", x = "Date", y = "Squared Returns") +
+    theme(
+      legend.position = "none",
+      strip.text = element_text(size = 6),
+      axis.text.x = element_text(size = 5),
+      axis.text.y = element_text(size = 5)
+    ) +
+  scale_color_manual(values = c(lux_palette[1],lux_palette[4], lux_palette[5])) 
+
+```
+
+```{r states_stats, echo=FALSE}
+#in the follosing chunk state statistics are caclulated
+state_returns <- transition_probs %>% dplyr::select(Date, Name, Shade) %>% left_join(portfolios_data %>% dplyr::select(Date = date,returns, Name) )
+
+state_returns$Name <- factor(state_returns$Name, levels = c("Broad_ESG_ETFs", "Difference_Portfolio_Broad_ESG_ETFs","Thematic_ESG_ETFs", "Difference_Portfolio_Thematic_ESG_ETFs", "MSCI_World" ))  # 
+histogram_plot <- ggplot(state_returns, aes(x = returns, fill = Name)) +
+  geom_density(data = subset(state_returns, Shade == FALSE), position = "dodge", bins = 150, color = "black", size = 0.2) +
+  geom_density(data = subset(state_returns, Shade == TRUE), position = "dodge", bins = 150, color = "black", alpha = 0.5, size = 0.2) +
+  scale_fill_manual(values = lux_palette)  +
+  facet_wrap(~Name, ncol = 3, scales = "free_y") +
+  labs(title = "", x = "Returns", y = "Frequency") +
+  theme_minimal()+
+    theme(legend.position = "right",
+      strip.text = element_text(size = 6),
+      axis.text.x = element_text(size = 5),
+      axis.text.y = element_text(size = 5),
+      legend.text = element_text(size = 6), 
+        legend.key.size = unit(0.5, "lines")
+    ) + # Adjust symbol size in legend
+  coord_cartesian(xlim = c(-0.07, 0.07))
+  
+#mean and vol of resulting states
+state_low_stat <- state_returns%>% filter( Shade == TRUE) %>% group_by(Name) %>%
+  summarize(
+    mean = mean(returns, na.rm = TRUE) * 100,
+    vol = sd(returns, na.rm = TRUE) * 100,
+    skew = skewness(returns, na.rm = TRUE),
+    kurtosis = kurtosis(returns, na.rm = TRUE)
+  ) %>%
+  kbl(caption = "Panel A: Statistics for Low Volatile State", digits = 2) %>%
+  kable_classic(full_width = F) %>%
+  kable_classic("striped", full_width = TRUE)
+
+
+state_high_stat <-  state_returns%>% filter( Shade == FALSE) %>% group_by(Name) %>% 
+  summarize(
+    mean = mean(returns, na.rm = TRUE) * 100,
+    vol = sd(returns, na.rm = TRUE) * 100,
+    skew = skewness(returns, na.rm = TRUE),
+    kurtosis = kurtosis(returns, na.rm = TRUE)
+  )%>%
+  kbl(caption = "Panel B: Statistics for High Volatile State", digits = 2) %>%
+  kable_classic(full_width = F) %>% 
+  kable_classic("striped", full_width = TRUE) 
+
+
+```
+
+#### Estimation Second Step Regression
+
+$$ y_t=ln\frac{\pi_t}{\pi_t-1}=\lambda_0+\lambda_1\log(GPR)_{t-1}+\varepsilon_t $$
+
+```{r MRS_second_step, message=FALSE, warning=FALSE, echo=FALSE}
+GPR_daily$index <- seq_along(GPR_daily$GPR)
+smoothed_threat <- c( loess(GPR_threat ~ index, data = GPR_daily, span = 0.015)$fitted)
+GPR_daily$GPR_threat_smoothed <- smoothed_threat
+transition_probs_pf_lm <- transition_probs_esg_pf  %>% 
+  left_join(GPR_daily) %>% drop_na() %>% 
+   mutate(State1_Prob = ifelse(State1_Prob == 0, .Machine$double.eps,
+                            ifelse(State1_Prob == 1, 1 - .Machine$double.eps, State1_Prob)),
+       State2_Prob = ifelse(State2_Prob == 0, .Machine$double.eps,
+                            ifelse(State2_Prob == 1, 1 - .Machine$double.eps, State2_Prob))) %>% 
+  mutate(logit_state1_Prob =  log(State1_Prob / (1 - State1_Prob), base =exp(1)), logit_state2_Prob = log(State2_Prob / (1 - State2_Prob), base =exp(1)) ) %>%
+   group_by(ISIN)%>%
+  tq_mutate(
+    select = GPR_threat,
+    mutate_fun = SMA,
+    col_rename = "MA_GPR_7",
+    wilder=TRUE,
+    n = 3
+  )  %>% 
+  mutate(MA_GPR_7 = MA_GPR_7,
+         GPR_lag1 = dplyr::lag(MA_GPR_7, 1),
+         GPR_lag2 = dplyr::lag(MA_GPR_7, 2),
+         GPR_lag3 = dplyr::lag(MA_GPR_7, 3),
+         GPR_lag4 = dplyr::lag(MA_GPR_7, 4),
+         GPR_lag5 = dplyr::lag(MA_GPR_7, 5),
+         GPR_lag6 = dplyr::lag(MA_GPR_7, 6),
+         GPR_lag7 = dplyr::lag(MA_GPR_7, 7),
+         GPR_lag8 = dplyr::lag(MA_GPR_7, 8),
+          GPR_lag9 = dplyr::lag(MA_GPR_7, 9),
+          GPR_lag10 = dplyr::lag(MA_GPR_7, 10),
+         GPR_lag11 = dplyr::lag(MA_GPR_7, 11),
+          GPR_lag12 = dplyr::lag(MA_GPR_7, 12),
+          GPR_lag13 = dplyr::lag(MA_GPR_7, 13),
+         ) %>% 
+  ungroup()  %>% 
+  tidyr::drop_na()
+
+transition_probs_df_pf_nested <- transition_probs_pf_lm %>% 
+  nest(data = -c(ISIN))
+
+list_pf_isin <- transition_probs_pf_lm %>% dplyr::select(ISIN, Name) %>% distinct()
+transition_probs_df_pf_s1_lm <- perform_lm_analysis(transition_probs_df_pf_nested, 1, list_pf_isin, lags=1) 
+
+transition_probs_df_pf_s2_lm <- perform_lm_analysis(transition_probs_df_pf_nested, 2, list_pf_isin, lags=1) 
+int_s1 <- transition_probs_df_pf_s1_lm[[1]] %>% filter(term == "(Intercept)") %>% dplyr::select(Name, intercept_s1 = estimate)
+int_s2 <-  transition_probs_df_pf_s2_lm[[1]] %>% filter(term == "(Intercept)") %>% dplyr::select(Name, intercept_s2 = estimate) 
+
+
+ gpr_coef_pf <- merge(transition_probs_df_pf_s1_lm[[2]], transition_probs_df_pf_s2_lm[[2]], by = 1, suffixes = c("_s1", "_s2")) %>% 
+  distinct() %>%  
+  arrange(Name) %>% 
+  left_join(int_s1) %>%  
+  left_join(int_s2) %>%
+  dplyr::select(Name, intercept_s1, sum_estimate_s1, r_squared_s1,intercept_s2, sum_estimate_s2, r_squared_s2 )
+  
+  
+table11   <- gpr_coef_pf %>%  kable(digits = 2, caption = "Table 11. the GPR Index Coefficient for ESG ETFs Portfolios along with Benchmark MSCI World. ") %>% 
+  kable_classic("striped", full_width = F) %>% add_header_above(add_header_above(c(" " = 1, "Low Volatility State" = 3, "High Volatility State" = 3)) )
+table11
+
+## regression tables
+tes_pf <- transition_probs_df_pf_s1_lm[[1]] %>% dplyr::select(ISIN, lm_model) %>% unique() %>%  pull(lm_model) #full lm  models list of lists
+
+tes2_pf <- transition_probs_df_pf_s2_lm[[1]] %>% dplyr::select(ISIN, lm_model) %>% unique() %>%  pull(lm_model) #full lm  models list of lists
+
+
+```
+
+```{r}
+transition_probs_df_pf_s2_lm[[1]] %>% dplyr::select(p.value, r_squared, estimate, Name) 
+```
+
+
+```{r}
+tes_pf_p_values <- lapply(tes_pf, function(model) {
+  # Perform Shapiro-Wilk test on residuals
+  test_result <- shapiro.test(resid(model$aic))
+  # Return only the p-value
+  return(test_result$p.value)
+})
+
+tes_pf2_p_values <- lapply(tes2_pf, function(model) {
+  # Perform Shapiro-Wilk test on residuals
+  test_result <- shapiro.test(resid(model$aic))
+  # Return only the p-value
+  return(test_result$p.value)
+})
+
+
+coef_pf_p_values <- lapply(tes_pf, function(model) {
+robust_se <- sqrt(diag(vcovHC(model$aic, type = "HC1")))
+
+# Get corrected coefficient tests
+test_result <- coeftest(model$aic, vcov. = vcovHC(model$aic, type = "HC1"))
+
+})
+
+coef_pf2_p_values <- lapply(tes2_pf, function(model) {
+robust_se <- sqrt(diag(vcovHC(model$aic, type = "HC1")))
+
+# Get corrected coefficient tests
+test_result <- coeftest(model$aic, vcov. = vcovHC(model$aic, type = "HC1"))
+
+})
+```
+
+
+```{r}
+pf_odds_prob_gpr100_gpr200 <- calculate_odds(gpr_coef_pf$intercept_s1, gpr_coef_pf$sum_estimate_s1, c(100,200))
+
+pf_odds_prob_gpr100_gpr200$Model <- gpr_coef_pf$Name
+
+
+pf_odds_prob_gpr100_gpr200 %>%  kable(digits = 2, caption = "Panel B. Odds and probabilities for the event of being in low volatility state at different GPR index levels ") %>% 
+  kable_classic("striped", full_width = F) %>%  add_header_above(c(" " = 1, "GPR 100" = 2, "GPR 200" = 2)) 
+```
+
+
+#### Individual ETFs Analysis: Broad ESG
+
+```{r mrs_individual_esg_estimation, echo=FALSE}
+
+## I am here only including those funds that have full data before COVID so at least 50% of the full sample, not to escalate the coefficients as these will include mostly periods of war and crisis
+missing_data_funds <- data %>%
+  ungroup() %>%
+  filter(ISIN %in% unique(c(isin_selection_esg_screen))) %>% # Filter relevant ISINs
+  dplyr::select(ISIN, date, returns) %>%
+  distinct(date, ISIN, .keep_all = TRUE) %>% # Remove duplicate entries
+  pivot_wider(names_from = ISIN, values_from = returns) %>% # Reshape data
+  filter(date >= as.POSIXct("2019-01-01")) %>% # Filter data again after reshaping
+  summarise(across(-1, ~ sum(is.na(.x)))) %>% # Summarize NA values
+  pivot_longer(everything(), names_to = "ISIN", values_to = "na_count") %>% # Reshape data
+  filter(na_count > 200) %>% # Filter ISINs with more than 500 NA values
+  pull(ISIN) # Extract ISINs
+
+# Removing missing data funds from thematic ISIN vector
+isin_vector_esg_ind <- isin_selection_esg_screen[!isin_selection_esg_screen %in% missing_data_funds]
+ 
+esg_screen <-  estimate_mrs_models_parallel(data_full,unique(isin_vector_esg_ind) , mode = 1)
+```
+
+```{r mrs_individual_esg, echo=FALSE}
+# Calculate Risk Contribution Metric (RCM) for each ISIN
+transition_probs_test <- esg_screen$transition_probs_df %>%
+  group_by(ISIN) %>%
+  summarize(RCM = 400 * mean((State1_Prob * State2_Prob))) %>%
+  arrange(RCM) %>%
+  left_join(list_all_green_funds %>% 
+              dplyr::select(ISIN, Name, Benchmark_Name))
+
+
+low_rcm_esg_screen <- transition_probs_test %>%
+  filter(RCM <= 37)
+
+# Join the low RCM data with the transition probabilities and list of all green funds
+esg_screen_transition_probs <- esg_screen$transition_probs_df %>%
+  filter(ISIN %in% low_rcm_esg_screen$ISIN) %>%
+  left_join(list_all_green_funds %>%
+              dplyr::select(ISIN, Name, Benchmark_Name), by = "ISIN")
+
+# Prepare data for kable presentation, focusing on green funds within the low RCM screen
+list_esg_ind_funds <-  list_all_green_funds %>%
+  filter(ISIN %in% low_rcm_esg_screen$ISIN) %>%
+  dplyr::select(Name, Net_Total_Assets, Lunch_Date, Benchmark_Name) %>%
+  mutate(Net_Total_Assets = scales::dollar(Net_Total_Assets)) %>%
+  kable(digits = 3, caption = "Table 7. List of Individual Broad ESG ETFs") %>%
+  kable_classic("striped", full_width = F)
+
+```
+
+```{r mrs_individual_esg_reg, echo=FALSE}
+esg_screen_regime_1 <- esg_screen$regime1_df %>%
+  filter(ISIN %in% low_rcm_esg_screen$ISIN) %>%
+  pivot_wider(
+    names_from = Coefficient, 
+    values_from = c(Estimate, "Std. Error", "t value", "Pr(>|t|)"),
+    names_sep = "_"
+  ) %>%
+  arrange(ISIN) %>%
+  drop_na() %>%
+  mutate(State = "S1")
+
+esg_screen_regime_2 <- esg_screen$regime2_df %>%
+  filter(ISIN %in% low_rcm_esg_screen$ISIN) %>%
+  pivot_wider(
+    names_from = Coefficient, 
+    values_from = c(Estimate, "Std. Error", "t value", "Pr(>|t|)"),
+    names_sep = "_"
+  ) %>%
+  arrange(ISIN) %>%
+  drop_na() %>%
+  mutate(State = "S2")
+
+#Estimated coefficients.
+estimates_mrs1 <- esg_screen_regime_1 %>%  left_join(low_rcm_esg_screen %>%  
+                                                       dplyr::select(ISIN, Name)) %>% 
+  mutate( Constant = paste0( `Estimate_(Intercept)`, ifelse(`Pr(>|t|)_(Intercept)` < 0.01, "***",
+                                                            ifelse(`Pr(>|t|)_(Intercept)` < 0.05, "**",
+                                                                   ifelse(`Pr(>|t|)_(Intercept)` <  0.1, "*", "")))), 
+          `AR(1)`= paste0(`Estimate_lag_returns`, ifelse(`Pr(>|t|)_lag_returns` < 0.01, "***",
+                                                         ifelse(`Pr(>|t|)_lag_returns` < 0.05, "**",
+                                                                ifelse(`Pr(>|t|)_lag_returns` <  0.1, "*", "")))), 
+          `VIX_shocks`= paste0(`Estimate_lag_delta_VIX`, ifelse(`Pr(>|t|)_lag_delta_VIX` < 0.01, "***",
+                                                            ifelse(`Pr(>|t|)_lag_delta_VIX` < 0.05, "**",
+                                                                   ifelse(`Pr(>|t|)_lag_delta_VIX` <  0.1, "*", ""))))) %>%
+  dplyr::select(Name,State, Constant,`AR(1)`,VIX_shocks,  sd, chi_squared)
+
+estimates_mrs2 <- esg_screen_regime_2 %>%   left_join(low_rcm_esg_screen %>%  
+                                                       dplyr::select(ISIN, Name)) %>% 
+  mutate( Constant = paste0( `Estimate_(Intercept)`, ifelse(`Pr(>|t|)_(Intercept)` < 0.01, "***",
+                                                            ifelse(`Pr(>|t|)_(Intercept)` < 0.05, "**",
+                                                                   ifelse(`Pr(>|t|)_(Intercept)` <  0.1, "*", "")))), 
+          `AR(1)`= paste0(`Estimate_lag_returns`, ifelse(`Pr(>|t|)_lag_returns` < 0.01, "***",
+                                                         ifelse(`Pr(>|t|)_lag_returns` < 0.05, "**",
+                                                                ifelse(`Pr(>|t|)_lag_returns` <  0.1, "*", "")))), 
+          `VIX_shocks`= paste0(`Estimate_lag_delta_VIX`, ifelse(`Pr(>|t|)_lag_delta_VIX` < 0.01, "***",
+                                                            ifelse(`Pr(>|t|)_lag_delta_VIX` < 0.05, "**",
+                                                                   ifelse(`Pr(>|t|)_lag_delta_VIX` <  0.1, "*", ""))))) %>%
+  dplyr::select(Name,State, Constant,`AR(1)`,VIX_shocks, sd, chi_squared)
+
+estimates_mrs <- rbind(estimates_mrs1, estimates_mrs2) %>% arrange(Name) 
+#Transition probabilities and expected durations
+
+tran_expect_dur <- esg_screen$transition_matrix_df %>% 
+  filter(ISIN %in% low_rcm_esg_screen$ISIN) %>% 
+  left_join(low_rcm_esg_screen %>% 
+              dplyr::select(ISIN, Name, RCM))  %>% 
+  dplyr::select(Name, P11, P12, P21, P22, DU1, DU2, RCM ) %>% 
+  distinct() %>% 
+  arrange(Name) 
+
+esg_individual_state_models_a <- kable(estimates_mrs, digits = 3, caption = " Estimates of MRS approach for Broad ESG ETFs.", bottomrule=NULL) %>%
+  add_header_above(c("Panel A: Estimated coefficients." = 1, " " =6), align="left") %>% kableExtra::collapse_rows(columns = c(1,6))  %>% kable_classic("striped", full_width = TRUE)
+
+esg_individual_state_models_b <- kable(tran_expect_dur,digits = 2)%>%
+  add_header_above(c("Panel B: Transition probabilities and expected durations." = 1, " " =7), align="left") %>% 
+  kable_classic("striped", full_width = TRUE) %>% 
+   kableExtra::add_footnote(label = c("Notes: This table displays the estimates of MSR model provided in equations X. ***, **, and * represent significance at the 1%, 5%, and 10% levels, respectively."), notation = "none" )
+
+```
+
+
+
+```{r prob_plot, dpi=600, echo=FALSE}
+flt_prob <- plot_transition_probabilities(esg_screen_transition_probs, title = " ")
+filtered_length <- length(low_rcm_esg_screen$ISIN)
+# Select the first half of the filtered list
+half_list <- low_rcm_esg_screen$ISIN[1:(filtered_length / 2)]
+second_half_list <- low_rcm_esg_screen$ISIN[(filtered_length / 2)+1:filtered_length]
+esg_screen_transition_probs1 <-esg_screen_transition_probs %>% filter(ISIN %in% subset(low_rcm_esg_screen$ISIN, low_rcm_esg_screen$ISIN != c("IE00B4L5Y983","IE00B4X9L533", "IE00B60SX394" ))) %>% filter(Date > "2018-01-01")
+
+plot_esg_screen_transition_probs <- esg_screen_transition_probs1 %>% plot_transition_probabilities(title = " ")
+plot_esg_screen_transition_probs
+```
+
+Plot Squared Returns of ESG-screened ETFs and Regimes
+
+```{r vol_reg_plot, echo=FALSE, dpi=600, warning=FALSE, fig.cap="Filtered Probabilities and Low Volatile State"}
+
+data_plt <- data %>%  filter(date > "2018-01-01")
+ind_esg_fil_prob_plot <- plot_regimes(data_plt, list_all_green_funds, esg_screen_transition_probs1, title = " " )  
+
+ind_esg_fil_prob_plot
+```
+
+#### Estimation Second Step Regression
+
+```{r mrs_gpr_coefs_esg, message=FALSE, echo=FALSE}
+transition_probs_lm <- esg_screen_transition_probs %>% 
+  left_join(GPR_daily) %>% 
+   mutate(State1_Prob = ifelse(State1_Prob == 0, .Machine$double.eps,
+                            ifelse(State1_Prob == 1, 1 - .Machine$double.eps, State1_Prob)),
+       State2_Prob = ifelse(State2_Prob == 0, .Machine$double.eps,
+                            ifelse(State2_Prob == 1, 1 - .Machine$double.eps, State2_Prob))) %>% 
+  mutate(logit_state1_Prob =  log(State1_Prob / (1 - State1_Prob)), logit_state2_Prob = log(State2_Prob / (1 - State2_Prob)) ) %>%
+  group_by(ISIN)%>%
+  tq_mutate(
+    select = GPR_threat,
+    mutate_fun = SMA,
+    col_rename = "MA_GPR_7",
+    wilder=TRUE,
+    n = 3
+  )   %>% 
+  mutate(MA_GPR_7 = MA_GPR_7,
+         GPR_lag1 = dplyr::lag(MA_GPR_7, 1),
+         GPR_lag2 = dplyr::lag(MA_GPR_7, 2),
+         GPR_lag3 = dplyr::lag(MA_GPR_7, 3),
+         GPR_lag4 = dplyr::lag(MA_GPR_7, 4),
+         GPR_lag5 = dplyr::lag(MA_GPR_7, 5),
+         GPR_lag6 = dplyr::lag(MA_GPR_7, 6),
+         GPR_lag7 = dplyr::lag(MA_GPR_7, 7),
+         GPR_lag8 = dplyr::lag(MA_GPR_7, 8),
+          GPR_lag9 = dplyr::lag(MA_GPR_7, 9),
+          GPR_lag10 = dplyr::lag(MA_GPR_7, 10),
+         GPR_lag11 = dplyr::lag(MA_GPR_7, 11),
+          GPR_lag12 = dplyr::lag(MA_GPR_7, 12),
+          GPR_lag13 = dplyr::lag(MA_GPR_7, 13),
+         MA_GPR_threat_7 =  rollmean(GPR_threat, 5, fill = NA, align = "right")) %>% 
+  ungroup()  %>% 
+  tidyr::drop_na()
+
+transition_probs_df_nested <- transition_probs_lm %>% 
+  nest(data = -c(ISIN))
+
+transition_probs_df_s1_lm <- perform_lm_analysis(transition_probs_df_nested, 1, list_all_green_funds, lags=1) 
+
+transition_probs_df_s2_lm <- perform_lm_analysis(transition_probs_df_nested, 2, list_all_green_funds,lags=1)
+
+esg_int_s1 <- transition_probs_df_s1_lm[[1]] %>% filter(term == "(Intercept)") %>% dplyr::select(Name, intercept_s1 = estimate)
+esg_int_s2 <-  transition_probs_df_s2_lm[[1]] %>% filter(term == "(Intercept)") %>% dplyr::select(Name, intercept_s2 = estimate) 
+
+
+gpr_coef_esg_ind <-  merge(transition_probs_df_s1_lm[[2]], transition_probs_df_s2_lm[[2]], by = 1, suffixes = c("_s1", "_s2")) %>% distinct() %>% left_join(esg_int_s1) %>%   left_join(esg_int_s2) %>% dplyr::select(Name, intercept_s1, sum_estimate_s1, r_squared_s1,intercept_s2, sum_estimate_s2, r_squared_s2 ) %>%  arrange(sum_estimate_s1) %>% head(10)
+ 
+ mrs_gpr_coef_esg <- gpr_coef_esg_ind %>% head(10) %>%  kable(digits = 2, caption = "Table 13. Sum of the Estimates of equtions X for Individual Broad ESG ETFs along with Benchmark MSCI World. ")%>% add_header_above(add_header_above(c(" " = 1, "Low Volatility State" = 3, "High Volatility State" = 3)) ) %>% 
+  kable_classic("striped", full_width = F)
+ mrs_gpr_coef_esg
+```
+
+```{r}
+
+
+
+tes_esg1 <- transition_probs_df_s1_lm[[1]] %>% dplyr::select(ISIN, lm_model) %>% unique() %>%  pull(lm_model)
+tes_esg2 <- transition_probs_df_s2_lm[[1]] %>% dplyr::select(ISIN, lm_model) %>% unique() %>%  pull(lm_model)
+
+tes_pf_p_values_esg <- lapply(tes_esg1, function(model) {
+  # Perform Shapiro-Wilk test on residuals
+  test_result <- shapiro.test(resid(model$aic))
+  # Return only the p-value
+  return(test_result$p.value)
+})
+
+tes_pf2_p_values_esg <- lapply(tes_esg2, function(model) {
+  # Perform Shapiro-Wilk test on residuals
+  test_result <- shapiro.test(resid(model$aic))
+  # Return only the p-value
+  return(test_result$p.value)
+})
+
+
+coef_pf_p_values_esg <- lapply(tes_esg1, function(model) {
+robust_se <- sqrt(diag(vcovHC(model$aic, type = "HC1")))
+
+# Get corrected coefficient tests
+test_result <- coeftest(model$aic, vcov. = vcovHC(model$aic, type = "HC1"))
+
+})
+
+
+coef_pf2_p_values_esg <- lapply(tes_esg2, function(model) {
+robust_se <- sqrt(diag(vcovHC(model$aic, type = "HC1")))
+
+# Get corrected coefficient tests
+test_result <- coeftest(model$aic, vcov. = vcovHC(model$aic, type = "HC1"))
+
+})
+```
+
+
+
+```{r}
+esg_odds_prob_gpr100_gpr200 <- calculate_odds(gpr_coef_esg_ind$intercept_s1, gpr_coef_esg_ind$sum_estimate_s1, c(100,200))
+
+esg_odds_prob_gpr100_gpr200$Model <- gpr_coef_esg_ind$Name
+
+
+esg_odds_prob_gpr100_gpr200 %>%  kable(digits = 2, caption = "Panel B. Odds and probabilities for the event of being in low volatility state at different GPR index levels ") %>% 
+  kable_classic("striped", full_width = F) %>%  add_header_above(c(" " = 1, "GPR 100" = 2, "GPR 200" = 2))
+```
+
+
+####Thematic ESG ETFs Volatility
+
+```{r mrs_estimation_themed, echo=FALSE}
+
+## I am here only including those funds that have full data before COVID so at least 50% of the full sample, not to escalate the coefficients as these will include mostly periods of war and crisis
+missing_data_funds <- data %>%
+  ungroup() %>%
+  filter(ISIN %in% unique(c(isin_vector_thematic))) %>% # Filter relevant ISINs
+  dplyr::select(ISIN, date, returns) %>%
+  distinct(date, ISIN, .keep_all = TRUE) %>% # Remove duplicate entries
+  pivot_wider(names_from = ISIN, values_from = returns) %>% # Reshape data
+  filter(date >= as.POSIXct("2019-01-01")) %>% # Filter data again after reshaping
+  summarise(across(-1, ~ sum(is.na(.x)))) %>% # Summarize NA values
+  pivot_longer(everything(), names_to = "ISIN", values_to = "na_count") %>% # Reshape data
+  filter(na_count > 500) %>% # Filter ISINs with more than 200 NA values
+  pull(ISIN) # Extract ISINs
+missing_data_funds <- c(missing_data_funds, "US00162Q4608")
+# Removing missing data funds from thematic ISIN vector
+isin_vector_thematic_ind <- isin_vector_thematic[!isin_vector_thematic %in% missing_data_funds]
+esg_thematic <-  estimate_mrs_models_parallel(data_full, isin_vector_thematic_ind, mode=1)
+```
+
+```{r list_ind_mrs_themed, echo=FALSE}
+transition_probs_test_thematic <- esg_thematic$transition_probs_df  %>%
+  group_by(ISIN) %>%
+  summarize(RCM = 400 * mean((State1_Prob * State2_Prob ))) %>% 
+  arrange(RCM) %>% left_join(list_all_green_funds %>% 
+                               dplyr::select(ISIN, Name, Theme) %>% 
+                               distinct())
+
+ low_rcm_esg_theme<- transition_probs_test_thematic %>% filter(RCM <= 46)
+list_themed_mrs <- list_all_green_funds %>% filter(ISIN %in% low_rcm_esg_theme$ISIN) %>% dplyr::select( Name, Net_Total_Assets, Lunch_Date, Theme, ISIN) %>% unique() %>%  mutate(Net_Total_Assets = scales::dollar(Net_Total_Assets)) %>%  kable( digits = 3, caption = "List of Selected Theme ESG ETFs") %>% 
+  kable_classic("striped", full_width = F) 
+list_themed_mrs 
+```
+
+#### Coefficients First Step:
+
+```{r first_reg_mrs_themed, echo = FALSE}
+options(scipen = 999)
+esg_theme_regime_1 <- esg_thematic$regime1_df %>% filter(ISIN %in% low_rcm_esg_theme$ISIN) %>%
+  pivot_wider(names_from = Coefficient, values_from = c(Estimate, "Std. Error", "t value", "Pr(>|t|)"), 
+              names_sep = "_") %>%
+  arrange(ISIN)%>% drop_na() 
+esg_theme_regime_1$State <- "S1" 
+
+
+esg_theme_regime_2 <- esg_thematic$regime2_df  %>% filter(ISIN %in% low_rcm_esg_theme$ISIN)  %>%
+  pivot_wider(names_from = Coefficient, values_from = c(Estimate, "Std. Error", "t value", "Pr(>|t|)"), 
+              names_sep = "_") %>%
+  arrange(ISIN) %>% drop_na() 
+esg_theme_regime_2$State <- "S2" 
+
+
+#Estimated coefficients.
+estimates_mrs1_theme <- esg_theme_regime_1 %>% left_join(list_all_green_funds %>% 
+                               dplyr::select(ISIN, Name, Theme) %>% 
+                               distinct()) %>% 
+  mutate( Constant = paste0( `Estimate_(Intercept)`, ifelse(`Pr(>|t|)_(Intercept)` < 0.01, "***",
+                                                            ifelse(`Pr(>|t|)_(Intercept)` < 0.05, "**",
+                                                                   ifelse(`Pr(>|t|)_(Intercept)` <  0.1, "*", "")))), 
+          `AR(1)`= paste0(`Estimate_lag_returns`, ifelse(`Pr(>|t|)_lag_returns` < 0.01, "***",
+                                                         ifelse(`Pr(>|t|)_lag_returns` < 0.05, "**",
+                                                                ifelse(`Pr(>|t|)_lag_returns` <  0.1, "*", "")))), 
+          `VIX_shocks`= paste0(`Estimate_lag_delta_VIX`, ifelse(`Pr(>|t|)_lag_delta_VIX` < 0.01, "***",
+                                                            ifelse(`Pr(>|t|)_lag_delta_VIX` < 0.05, "**",
+                                                                   ifelse(`Pr(>|t|)_lag_delta_VIX` <  0.1, "*", ""))))) %>%
+  dplyr::select(Name,State, Constant,`AR(1)`,VIX_shocks, sd, chi_squared)
+
+estimates_mrs2_theme <- esg_theme_regime_2 %>%   left_join(list_all_green_funds %>% 
+                               dplyr::select(ISIN, Name, Theme) %>% 
+                               distinct()) %>% 
+  mutate( Constant = paste0( `Estimate_(Intercept)`, ifelse(`Pr(>|t|)_(Intercept)` < 0.01, "***",
+                                                            ifelse(`Pr(>|t|)_(Intercept)` < 0.05, "**",
+                                                                   ifelse(`Pr(>|t|)_(Intercept)` <  0.1, "*", "")))), 
+          `AR(1)`= paste0(`Estimate_lag_returns`, ifelse(`Pr(>|t|)_lag_returns` < 0.01, "***",
+                                                         ifelse(`Pr(>|t|)_lag_returns` < 0.05, "**",
+                                                                ifelse(`Pr(>|t|)_lag_returns` <  0.1, "*", "")))), 
+          `VIX_shocks`= paste0(`Estimate_lag_delta_VIX`, ifelse(`Pr(>|t|)_lag_delta_VIX` < 0.01, "***",
+                                                            ifelse(`Pr(>|t|)_lag_delta_VIX` < 0.05, "**",
+                                                                   ifelse(`Pr(>|t|)_lag_delta_VIX` <  0.1, "*", ""))))) %>%
+  dplyr::select(Name,State, Constant,`AR(1)`,VIX_shocks,sd,  chi_squared)
+
+estimates_mrs_theme <- rbind(estimates_mrs1_theme, estimates_mrs2_theme) %>% arrange(Name) 
+
+tran_expect_dur_theme <- esg_thematic$transition_matrix_df%>% filter(ISIN %in% low_rcm_esg_theme$ISIN) %>% left_join(low_rcm_esg_theme %>%  dplyr::select(ISIN, Name, RCM))  %>% dplyr::select(Name, P11, P12, P21, P22, DU1, DU2, RCM ) %>% distinct() %>% arrange(Name) 
+
+
+theme_individual_state_models_a <- kable(estimates_mrs_theme,digits = 3, caption = "Table 11. Estimates of MRS approach for Selected Individual Themed ESG ETFs.", bottomrule=NULL)%>%
+  add_header_above(c("Panel A: Estimated coefficients." = 1, " " =6), align="left") %>% kableExtra::collapse_rows(columns = c(1,7))  %>% 
+  kable_classic("striped", full_width = TRUE)
+
+theme_individual_state_models_b <- kable(tran_expect_dur_theme,digits = 2)%>%
+  add_header_above(c("Panel B: Transition probabilities and expected durations." = 1, " " =7), align="left") %>% 
+  kable_classic("striped", full_width = TRUE) 
+theme_individual_state_models_b
+```
+
+#### Filtered Probabilities Plot
+
+```{r, dpi=600, echo=FALSE, fig.cap="Fig. 4 Filtered probabilities for remaining in low volatility regime for Selected Themed ESG ETFs"}
+esg_theme_transition_probs <- esg_thematic$transition_probs_df %>%
+  filter(ISIN %in% low_rcm_esg_theme$ISIN)  %>% filter(Date > "2019-01-01") %>% 
+  mutate(Shade = ifelse(State1_Prob > 0.5, TRUE, FALSE))  %>% left_join(list_all_green_funds %>%  dplyr::select(ISIN, Name, Benchmark_Name),by = "ISIN")
+longest_data_themed  <- data %>% filter( ISIN %in% low_rcm_esg_theme$ISIN) %>% dplyr::select(ISIN) %>% distinct() %>% pull()
+ longest_data_themed  <-  subset(longest_data_themed, longest_data_themed != c("IE00B4L5Y983","IE00B4X9L533", "IE00B60SX394"))
+plot_ind_themed_prob <- esg_theme_transition_probs %>% filter(ISIN %in% longest_data_themed) %>% plot_transition_probabilities(title = " ")
+
+
+plot_ind_themed_prob
+
+```
+
+```{r, dpi=600, echo=FALSE}
+esg_theme_ind_vol_plot <- esg_theme_transition_probs %>% filter(ISIN %in% longest_data_themed)  %>%
+plot_regimes(data_plt, list_all_green_funds, . )
+esg_theme_ind_vol_plot 
+```
+
+#### Estimating Step 2 Regression
+
+```{r mrs_gpr_coef_themed, echo=FALSE}
+transition_probs_lm_them <- esg_thematic$transition_probs_df %>% 
+  left_join(GPR_daily) %>% #make sure no division by 0
+   mutate(State1_Prob = ifelse(State1_Prob == 0, .Machine$double.eps,
+                            ifelse(State1_Prob == 1, 1 - .Machine$double.eps, State1_Prob)),
+       State2_Prob = ifelse(State2_Prob == 0, .Machine$double.eps,
+                            ifelse(State2_Prob == 1, 1 - .Machine$double.eps, State2_Prob))) %>% 
+  mutate(logit_state1_Prob =  log(State1_Prob / (1 - State1_Prob)), logit_state2_Prob = log(State2_Prob / (1 - State2_Prob)) ) %>% 
+  group_by(ISIN)%>%
+  tq_mutate(
+    select = GPR_threat,
+    mutate_fun = SMA,
+    col_rename = "MA_GPR_7",
+    wilder=TRUE,
+    n = 3
+  )  %>% 
+  mutate(MA_GPR_7 = MA_GPR_7,
+         GPR_lag1 = dplyr::lag(MA_GPR_7, 1),
+         GPR_lag2 = dplyr::lag(MA_GPR_7, 2),
+         GPR_lag3 = dplyr::lag(MA_GPR_7, 3),
+         GPR_lag4 = dplyr::lag(MA_GPR_7, 4),
+         GPR_lag5 = dplyr::lag(MA_GPR_7, 5),
+         GPR_lag6 = dplyr::lag(MA_GPR_7, 6),
+         GPR_lag7 = dplyr::lag(MA_GPR_7, 7),
+         GPR_lag8 = dplyr::lag(MA_GPR_7, 8),
+          GPR_lag9 = dplyr::lag(MA_GPR_7, 9),
+          GPR_lag10 = dplyr::lag(MA_GPR_7, 10),
+         GPR_lag11 = dplyr::lag(MA_GPR_7, 11),
+          GPR_lag12 = dplyr::lag(MA_GPR_7, 12),
+          GPR_lag13 = dplyr::lag(MA_GPR_7, 13)
+         ) %>% 
+  ungroup()  %>% 
+  tidyr::drop_na()
+transition_probs_df_nested_theme <- transition_probs_lm_them %>% 
+  nest(data = -c(ISIN))
+
+transition_probs_df_s1_lm_theme <- perform_lm_analysis(transition_probs_df_nested_theme, 1, list_all_green_funds, lags = 1) 
+transition_probs_df_s2_lm_theme <- perform_lm_analysis(transition_probs_df_nested_theme, 2, list_all_green_funds, lags = 1) 
+
+selec_theme_s1 <- transition_probs_df_s1_lm_theme[[2]] %>% filter( Name %in% low_rcm_esg_theme$Name ) 
+selec_theme_s2 <- transition_probs_df_s2_lm_theme[[2]] %>% filter( Name %in% low_rcm_esg_theme$Name ) 
+
+theme_int_s1 <- transition_probs_df_s1_lm_theme[[1]]%>% filter( Name %in% low_rcm_esg_theme$Name ) %>% filter(term == "(Intercept)") %>% dplyr::select(Name, intercept_s1 = estimate)
+theme_int_s2 <-  transition_probs_df_s2_lm_theme[[1]]%>% filter( Name %in% low_rcm_esg_theme$Name ) %>% filter(term == "(Intercept)") %>% dplyr::select(Name, intercept_s2 = estimate) 
+
+
+gpr_coef_esg_themed <- merge(selec_theme_s1, selec_theme_s2, by = 1, suffixes = c("_s1", "_s2")) %>% distinct()  %>% left_join(theme_int_s1) %>%   left_join(theme_int_s2) %>% dplyr::select(Name, intercept_s1, sum_estimate_s1, r_squared_s1,intercept_s2, sum_estimate_s2, r_squared_s2 ) %>%  arrange(sum_estimate_s1) %>% distinct()
+
+mrs_gpr_coef_themed <-gpr_coef_esg_themed  %>%  kable(digits = 2, caption = "Table 14 Sum of the Estimates of equtions X for Selected Individual Themed ESG ETFs along with Benchmark MSCI World. ")  %>% add_header_above(add_header_above(c(" " = 1, "Low Volatility State" = 3, "High Volatility State" = 3)) ) %>% 
+  kable_classic("striped", full_width = F) 
+
+
+
+```
+
+```{r}
+
+tes_theme1 <- transition_probs_df_s1_lm[[1]] %>% dplyr::select(ISIN, lm_model) %>% unique() %>%  pull(lm_model)
+tes_theme2 <- transition_probs_df_s2_lm[[1]] %>% dplyr::select(ISIN, lm_model) %>% unique() %>%  pull(lm_model)
+
+tes_pf_p_values_theme <- lapply(tes_theme1, function(model) {
+  # Perform Shapiro-Wilk test on residuals
+  test_result <- shapiro.test(resid(model$aic))
+  # Return only the p-value
+  return(test_result$p.value)
+})
+
+tes_pf2_p_values_theme <- lapply(tes_theme2, function(model) {
+  # Perform Shapiro-Wilk test on residuals
+  test_result <- shapiro.test(resid(model$aic))
+  # Return only the p-value
+  return(test_result$p.value)
+})
+
+
+coef_pf_p_values_theme <- lapply(tes_theme1, function(model) {
+robust_se <- sqrt(diag(vcovHC(model$aic, type = "HC1")))
+
+# Get corrected coefficient tests
+test_result <- coeftest(model$aic, vcov. = vcovHC(model$aic, type = "HC1"))
+
+})
+
+
+coef_pf2_p_values_theme <- lapply(tes_theme2, function(model) {
+robust_se <- sqrt(diag(vcovHC(model$aic, type = "HC1")))
+
+# Get corrected coefficient tests
+test_result <- coeftest(model$aic, vcov. = vcovHC(model$aic, type = "HC1"))
+
+})
+```
+
+
+```{r}
+theme_odds_prob_gpr100_gpr200 <- calculate_odds(gpr_coef_esg_themed$intercept_s1, gpr_coef_esg_themed$sum_estimate_s1, c(100,200))
+
+theme_odds_prob_gpr100_gpr200$Model <- gpr_coef_esg_themed$Name
+mrs_gpr_coef_themed
+
+theme_odds_prob_gpr100_gpr200 %>%  kable(digits = 2, caption = "Panel B. Odds and probabilities for the event of being in low volatility state at different GPR index levels ") %>% 
+  kable_classic("striped", full_width = F) %>%  add_header_above(c(" " = 1, "GPR 100" = 2, "GPR 200" = 2))
+```
+
+## Funds
+
+```{r, echo=FALSE}
+list_ESG_Integration_Funds_full
+list_thematic_ESG_Funds_full
+```
+
+## Carhart Four Factor Loadings for Subsamples
+
+```{r subsample_carhard_factor_load, echo=FALSE}
+
+# Apply this function to each model in the list
+lm_output_first_half <- lapply(lm_output_first_half, nw_model)
+lm_output_second_half <- lapply(lm_output_second_half, nw_model)
+lm_output_second_last_years <- lapply(lm_output_second_last_years, nw_model)
+
+
+
+first_half_carhart <- huxreg(lm_output_first_half, error_format = "({statistic})", stars = c(`*` = 0.1, `**` = 0.05, `***` = 0.01), statistics = c(R2 = "r.squared")) %>% 
+  set_caption("Annex 3. Factor loadings for ESG ETFs versus benchmark. This table reports the four/factor model coefficient estimates for the ESG ETFs portfolios, MSCI World, and the difference portfolio that tracks a long. Half Period.")
+
+second_half_carhart <- huxreg(lm_output_second_half, error_format = "({statistic})", stars = c(`*` = 0.1, `**` = 0.05, `***` = 0.01), statistics = c(R2 = "r.squared")) %>% 
+  set_caption("Annex 3. Factor loadings for ESG ETFs versus benchmark. This table reports the four/factor model coefficient estimates for the ESG ETFs portfolios, MSCI World, and the difference portfolio that tracks a long. Half Period.")
+
+second_last_half_carhart <- huxreg(lm_output_second_last_years, error_format = "({statistic})", stars = c(`*` = 0.1, `**` = 0.05, `***` = 0.01), statistics = c(R2 = "r.squared")) %>% 
+  set_caption("Annex 4. Factor loadings for ESG ETFs versus benchmark. This table reports the four/factor model coefficient estimates for the ESG ETFs portfolios, MSCI World, and the difference portfolio that tracks a long. Last Two Years.")
+
+first_half_carhart
+second_half_carhart
+second_last_half_carhart
+```
+
+## MRS Models Individual Funds
+
+```{r plots_state_distribution, echo=FALSE}
+state_low_stat
+state_high_stat
+histogram_plot
+```
+
+```{r models_ind_esg, echo=FALSE}
+list_esg_ind_funds
+esg_individual_state_models_a
+esg_individual_state_models_b
+mrs_gpr_coef_esg
+```
+
+```{r models_ind_theme , echo=FALSE}
+list_themed_mrs
+theme_individual_state_models_a
+theme_individual_state_models_b
+mrs_gpr_coef_themed
+```
